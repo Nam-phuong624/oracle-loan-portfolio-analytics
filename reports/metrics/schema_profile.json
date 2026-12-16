@@ -1,0 +1,25 @@
+{
+  "oracle_dictionary": {
+    "tables": 25,
+    "reference_tables": 21,
+    "primary_keys": 25,
+    "enabled_foreign_keys": 29,
+    "check_constraints": 25,
+    "table_comments": 25,
+    "column_comments": 111,
+    "foreign_keys_missing_leading_index": 0
+  },
+  "monthly_partition": {
+    "production_type": "RANGE",
+    "production_interval": "NUMTOYMINTERVAL(1, 'MONTH')",
+    "primary_key_index_locality": "LOCAL",
+    "oracle_version": "23.26.4.0.0",
+    "probe_partitions_before_insert": 1,
+    "probe_partitions_after_insert": 2
+  },
+  "ext_perf_source_checks": {
+    "ext_perf_rows": 35438657,
+    "nonzero_bankruptcy_cost_without_zero_balance_code": 30,
+    "reported_actual_loss_without_eligible_zero_balance_code": 0
+  }
+}
