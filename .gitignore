@@ -1,0 +1,28 @@
+# Dữ liệu gốc: theo điều khoản Freddie Mac, chỉ dùng nội bộ, không phát tán
+data/
+*.zip
+
+# Bí mật và cấu hình cục bộ
+.env
+
+# Môi trường, cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# File Power BI chứa dữ liệu nhúng
+*.pbix
+
+# IDE / hệ điều hành
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
