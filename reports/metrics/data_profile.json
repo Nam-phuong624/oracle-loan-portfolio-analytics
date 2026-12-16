@@ -1,0 +1,346 @@
+{
+  "orig_rows": 1325000,
+  "perf_rows": 35438657,
+  "orig_rows_by_vintage": {
+    "1999": 50000,
+    "2000": 50000,
+    "2001": 50000,
+    "2002": 50000,
+    "2003": 50000,
+    "2004": 50000,
+    "2005": 50000,
+    "2006": 50000,
+    "2007": 50000,
+    "2008": 50000,
+    "2009": 50000,
+    "2010": 50000,
+    "2011": 50000,
+    "2012": 50000,
+    "2013": 50000,
+    "2014": 50000,
+    "2015": 50000,
+    "2016": 50000,
+    "2018": 50000,
+    "2019": 50000,
+    "2020": 50000,
+    "2021": 50000,
+    "2022": 50000,
+    "2023": 50000,
+    "2024": 50000,
+    "2025": 50000,
+    "2026": 25000
+  },
+  "perf_rows_by_vintage": {
+    "2003": 4080343,
+    "2004": 3988198,
+    "2005": 3880689,
+    "2006": 3206738,
+    "2007": 3015985,
+    "2008": 2459814,
+    "2009": 3166993,
+    "2010": 3455416,
+    "2011": 3645574,
+    "2012": 4538907
+  },
+  "nulls": {
+    "EXT_ORIG": {
+      "CREDIT_SCORE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "FIRST_PAYMENT_DATE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "FIRST_TIME_HOMEBUYER_FLAG": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "MATURITY_DATE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "MSA_METRO_DIVISION": {
+        "count": 282792,
+        "rate": 0.2134279245283019
+      },
+      "MI_PCT": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "NUM_UNITS": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "OCCUPANCY_STATUS": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "ORIG_CLTV": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "ORIG_DTI": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "ORIG_UPB": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "ORIG_LTV": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "ORIG_RATE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "CHANNEL": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "PREPAYMENT_PENALTY_FLAG": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "AMORTIZATION_TYPE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "PROPERTY_STATE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "PROPERTY_TYPE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "POSTAL_CODE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "LOAN_SEQ_NO": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "LOAN_PURPOSE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "ORIG_TERM": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "NUM_BORROWERS": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "SELLER_NAME": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "SUPER_CONFORMING_FLAG": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "PRE_HARP_LOAN_SEQ_NO": {
+        "count": 1243331,
+        "rate": 0.9383630188679245
+      },
+      "SPECIAL_ELIGIBILITY_PROGRAM": {
+        "count": 1285127,
+        "rate": 0.9699071698113207
+      },
+      "HARP_INDICATOR": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "PROPERTY_VALUATION_METHOD": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "INTEREST_ONLY_INDICATOR": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "VANTAGESCORE_4": {
+        "count": 0,
+        "rate": 0.0
+      }
+    },
+    "EXT_PERF": {
+      "LOAN_SEQ_NO": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "REPORTING_PERIOD": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "CURRENT_UPB": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "DELINQ_CODE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "LOAN_AGE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "REMAINING_MONTHS": {
+        "count": 134,
+        "rate": 3.781181662724973e-06
+      },
+      "DEFECT_SETTLEMENT_DATE": {
+        "count": 35435621,
+        "rate": 0.999914330839343
+      },
+      "MOD_FLAG": {
+        "count": 34523718,
+        "rate": 0.9741824584379707
+      },
+      "ZERO_BALANCE_CODE": {
+        "count": 34963858,
+        "rate": 0.9866022293113421
+      },
+      "ZERO_BALANCE_DATE": {
+        "count": 34963858,
+        "rate": 0.9866022293113421
+      },
+      "CURRENT_RATE": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "NON_INTEREST_BEARING_UPB": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "LAST_PAID_INSTALLMENT_DATE": {
+        "count": 35352546,
+        "rate": 0.9975701392973215
+      },
+      "MI_RECOVERIES": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "NET_SALES_PROCEEDS": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "NON_MI_RECOVERIES": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "TOTAL_EXPENSES": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "LEGAL_COSTS": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "MAINTENANCE_PRESERVATION_COSTS": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "TAXES_AND_INSURANCE": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "MISC_EXPENSES": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "ACTUAL_LOSS": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "CUM_MOD_COSTS": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "INTEREST_RATE_STEP_INDICATOR": {
+        "count": 34523718,
+        "rate": 0.9741824584379707
+      },
+      "PAYMENT_DEFERRAL_FLAG": {
+        "count": 35331130,
+        "rate": 0.996965827457852
+      },
+      "ELTV": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "REMOVAL_UPB": {
+        "count": 34963858,
+        "rate": 0.9866022293113421
+      },
+      "DELINQUENT_ACCRUED_INTEREST": {
+        "count": 35422249,
+        "rate": 0.9995370027707314
+      },
+      "DELINQUENCY_DUE_TO_DISASTER": {
+        "count": 35386596,
+        "rate": 0.9985309544884842
+      },
+      "BORROWER_ASSISTANCE_PLAN": {
+        "count": 35358697,
+        "rate": 0.99774370682275
+      },
+      "CURRENT_PERIOD_MOD_COSTS": {
+        "count": 34434592,
+        "rate": 0.971667521147881
+      },
+      "INTEREST_BEARING_UPB": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "MI_CANCELLATION_INDICATOR": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "SERVICER_NAME": {
+        "count": 0,
+        "rate": 0.0
+      },
+      "BANKRUPTCY_CRAMDOWN_COSTS": {
+        "count": 35192123,
+        "rate": 0.9930433594026997
+      }
+    }
+  },
+  "sentinels": {
+    "EXT_ORIG": {
+      "CREDIT_SCORE": {
+        "9999": 2128
+      },
+      "VANTAGESCORE_4": {
+        "9999": 1324977
+      },
+      "MI_PCT": {
+        "999": 19
+      },
+      "ORIG_CLTV": {
+        "999": 46
+      },
+      "ORIG_DTI": {
+        "999": 93700
+      },
+      "ORIG_LTV": {
+        "999": 43
+      }
+    },
+    "EXT_PERF": {
+      "ELTV": {
+        "999": 30090288
+      },
+      "DELINQ_CODE": {
+        "RA": 82582,
+        "XX": 0
+      }
+    }
+  }
+}
