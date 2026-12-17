@@ -1,0 +1,716 @@
+{
+  "coverage": [
+    {
+      "first_period": "2003-01-01",
+      "last_period": "2026-06-01",
+      "periods": 282,
+      "loan_month_rows": 35438657,
+      "schema_segment_bytes": 7682588672
+    }
+  ],
+  "portfolio": [
+    {
+      "period": "2009-12-01",
+      "bucket": "CUR",
+      "loans": 217046,
+      "upb": 35227636995.2
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "D120P",
+      "loans": 6431,
+      "upb": 1264340636.55
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "D30",
+      "loans": 4705,
+      "upb": 788256472.31
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "D60",
+      "loans": 2026,
+      "upb": 359369488.63
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "D90",
+      "loans": 1214,
+      "upb": 231933644.74
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "LOSS",
+      "loans": 145,
+      "upb": 0.0
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "OTHER",
+      "loans": 35,
+      "upb": 0.0
+    },
+    {
+      "period": "2009-12-01",
+      "bucket": "PAID",
+      "loans": 3339,
+      "upb": 0.0
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "CUR",
+      "loans": 75000,
+      "upb": 9070315367.27
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "D120P",
+      "loans": 755,
+      "upb": 119764503.91
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "D30",
+      "loans": 1290,
+      "upb": 158987338.85
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "D60",
+      "loans": 343,
+      "upb": 45436047.41
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "D90",
+      "loans": 150,
+      "upb": 21497625.27
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "LOSS",
+      "loans": 17,
+      "upb": 0.0
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "OTHER",
+      "loans": 1,
+      "upb": 0.0
+    },
+    {
+      "period": "2019-12-01",
+      "bucket": "PAID",
+      "loans": 1034,
+      "upb": 0.0
+    }
+  ],
+  "roll_rate": [
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "CUR",
+      "loans": 202593,
+      "rate": 0.9859787613031332
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D120P",
+      "loans": 1,
+      "rate": 4.866795798981866e-06
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D30",
+      "loans": 1480,
+      "rate": 0.007202857782493162
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D60",
+      "loans": 11,
+      "rate": 5.353475378880053e-05
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D90",
+      "loans": 2,
+      "rate": 9.733591597963732e-06
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "OTHER",
+      "loans": 7,
+      "rate": 3.4067570592873065e-05
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "PAID",
+      "loans": 1380,
+      "rate": 0.006716178202594975
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "CUR",
+      "loans": 48,
+      "rate": 0.04549763033175355
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D120P",
+      "loans": 940,
+      "rate": 0.8909952606635071
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D30",
+      "loans": 8,
+      "rate": 0.007582938388625593
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D60",
+      "loans": 4,
+      "rate": 0.0037914691943127963
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D90",
+      "loans": 9,
+      "rate": 0.008530805687203791
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "LOSS",
+      "loans": 32,
+      "rate": 0.03033175355450237
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "OTHER",
+      "loans": 4,
+      "rate": 0.0037914691943127963
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "PAID",
+      "loans": 10,
+      "rate": 0.009478672985781991
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "CUR",
+      "loans": 1032,
+      "rate": 0.39661798616448884
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "D30",
+      "loans": 1075,
+      "rate": 0.4131437355880092
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "D60",
+      "loans": 475,
+      "rate": 0.18255188316679477
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "D90",
+      "loans": 3,
+      "rate": 0.0011529592621060721
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "PAID",
+      "loans": 17,
+      "rate": 0.0065334358186010764
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "CUR",
+      "loans": 99,
+      "rate": 0.14754098360655737
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D120P",
+      "loans": 1,
+      "rate": 0.0014903129657228018
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D30",
+      "loans": 88,
+      "rate": 0.13114754098360656
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D60",
+      "loans": 187,
+      "rate": 0.2786885245901639
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D90",
+      "loans": 292,
+      "rate": 0.43517138599105815
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "PAID",
+      "loans": 4,
+      "rate": 0.005961251862891207
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "CUR",
+      "loans": 21,
+      "rate": 0.07368421052631578
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D120P",
+      "loans": 198,
+      "rate": 0.6947368421052632
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D30",
+      "loans": 12,
+      "rate": 0.042105263157894736
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D60",
+      "loans": 20,
+      "rate": 0.07017543859649122
+    },
+    {
+      "period": "2008-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D90",
+      "loans": 34,
+      "rate": 0.11929824561403508
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "CUR",
+      "loans": 146155,
+      "rate": 0.980083822296731
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D120P",
+      "loans": 1,
+      "rate": 6.7057837384744345e-06
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D30",
+      "loans": 893,
+      "rate": 0.0059882648784576695
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D60",
+      "loans": 3,
+      "rate": 2.0117351215423302e-05
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "D90",
+      "loans": 1,
+      "rate": 6.7057837384744345e-06
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "CUR",
+      "to_bucket": "PAID",
+      "loans": 2072,
+      "rate": 0.013894383906119029
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "CUR",
+      "loans": 118,
+      "rate": 0.04441098983816334
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D120P",
+      "loans": 2399,
+      "rate": 0.9028980052691005
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D30",
+      "loans": 4,
+      "rate": 0.0015054572826496049
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D60",
+      "loans": 3,
+      "rate": 0.0011290929619872036
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "D90",
+      "loans": 13,
+      "rate": 0.004892736168611215
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "LOSS",
+      "loans": 107,
+      "rate": 0.04027098231087693
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "OTHER",
+      "loans": 1,
+      "rate": 0.0003763643206624012
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D120P",
+      "to_bucket": "PAID",
+      "loans": 12,
+      "rate": 0.004516371847948814
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "CUR",
+      "loans": 821,
+      "rate": 0.33939644481190573
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "D30",
+      "loans": 1232,
+      "rate": 0.5093013642000827
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "D60",
+      "loans": 348,
+      "rate": 0.14386109962794544
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "D90",
+      "loans": 2,
+      "rate": 0.0008267879288962381
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D30",
+      "to_bucket": "PAID",
+      "loans": 16,
+      "rate": 0.006614303431169905
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "CUR",
+      "loans": 99,
+      "rate": 0.14122681883024252
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D30",
+      "loans": 119,
+      "rate": 0.16975748930099857
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D60",
+      "loans": 291,
+      "rate": 0.41512125534950073
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "D90",
+      "loans": 184,
+      "rate": 0.2624821683309558
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D60",
+      "to_bucket": "PAID",
+      "loans": 8,
+      "rate": 0.011412268188302425
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "CUR",
+      "loans": 29,
+      "rate": 0.09698996655518395
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D120P",
+      "loans": 153,
+      "rate": 0.5117056856187291
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D30",
+      "loans": 14,
+      "rate": 0.046822742474916385
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D60",
+      "loans": 27,
+      "rate": 0.0903010033444816
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "D90",
+      "loans": 75,
+      "rate": 0.2508361204013378
+    },
+    {
+      "period": "2015-06-01",
+      "from_bucket": "D90",
+      "to_bucket": "PAID",
+      "loans": 1,
+      "rate": 0.0033444816053511705
+    }
+  ],
+  "vintage_at_60_months": [
+    {
+      "vintage_year": 2003,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 746,
+      "cum_rate": 0.01492
+    },
+    {
+      "vintage_year": 2004,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 1629,
+      "cum_rate": 0.03258
+    },
+    {
+      "vintage_year": 2005,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 3330,
+      "cum_rate": 0.0666
+    },
+    {
+      "vintage_year": 2006,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 5363,
+      "cum_rate": 0.10726
+    },
+    {
+      "vintage_year": 2007,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 6804,
+      "cum_rate": 0.13608
+    },
+    {
+      "vintage_year": 2008,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 3877,
+      "cum_rate": 0.07754
+    },
+    {
+      "vintage_year": 2009,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 954,
+      "cum_rate": 0.01908
+    },
+    {
+      "vintage_year": 2010,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 917,
+      "cum_rate": 0.01834
+    },
+    {
+      "vintage_year": 2011,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 716,
+      "cum_rate": 0.01432
+    },
+    {
+      "vintage_year": 2012,
+      "loan_age": 60,
+      "loans": 50000,
+      "cum_ever_d90": 697,
+      "cum_rate": 0.01394
+    }
+  ],
+  "loss_severity": [
+    {
+      "segment_type": "PORTFOLIO",
+      "segment_value": "ALL",
+      "loans": 16408,
+      "net_loss": 1296215118.88,
+      "removal_upb": 2791966205.61,
+      "severity": 0.46426604887819467
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2003",
+      "loans": 712,
+      "net_loss": 27085758.5,
+      "removal_upb": 75906191.09,
+      "severity": 0.3568320068633811
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2004",
+      "loans": 1475,
+      "net_loss": 76465177.01,
+      "removal_upb": 186118328.36,
+      "severity": 0.41084173538297086
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2005",
+      "loans": 2704,
+      "net_loss": 202636852.84,
+      "removal_upb": 438905727.07,
+      "severity": 0.4616865088381085
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2006",
+      "loans": 3783,
+      "net_loss": 354381043.93,
+      "removal_upb": 677083354.57,
+      "severity": 0.52339352538811
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2007",
+      "loans": 4043,
+      "net_loss": 363193039.51,
+      "removal_upb": 735610834.98,
+      "severity": 0.4937298667166513
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2008",
+      "loans": 1934,
+      "net_loss": 168586534.93,
+      "removal_upb": 368350679.51,
+      "severity": 0.45767944599494953
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2009",
+      "loans": 523,
+      "net_loss": 34250962.64,
+      "removal_upb": 95561359.59,
+      "severity": 0.3584185363932828
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2010",
+      "loans": 484,
+      "net_loss": 30456844.07,
+      "removal_upb": 87390254.15,
+      "severity": 0.3485153392244712
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2011",
+      "loans": 376,
+      "net_loss": 20499697.9,
+      "removal_upb": 63468400.88,
+      "severity": 0.32299061605095225
+    },
+    {
+      "segment_type": "VINTAGE",
+      "segment_value": "2012",
+      "loans": 374,
+      "net_loss": 18659207.55,
+      "removal_upb": 63571075.41,
+      "severity": 0.29351725497261016
+    }
+  ],
+  "workout": [
+    {
+      "treatment": "DEFERRAL",
+      "treated_loans": 2117,
+      "loans": 2101,
+      "redefaulted_loans": 249,
+      "redefault_12m": 0.1185149928605426
+    },
+    {
+      "treatment": "MODIFICATION",
+      "treated_loans": 12323,
+      "loans": 12303,
+      "redefaulted_loans": 2643,
+      "redefault_12m": 0.21482565227993172
+    }
+  ]
+}
