@@ -1,0 +1,138 @@
+TERMINATION_YEAR,ZERO_BALANCE_CODE,REASON,LOANS,LOAN_SHARE
+2003,01,Thanh toán trước hạn hoặc đáo hạn,1654,0.99578567
+2003,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,7,0.00421433
+2004,01,Thanh toán trước hạn hoặc đáo hạn,6439,0.99567033
+2004,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,21,0.00324726
+2004,09,Thanh lý tài sản REO,5,0.00077316
+2004,03,Bán thiếu dư nợ hoặc xóa nợ,2,0.00030926
+2005,01,Thanh toán trước hạn hoặc đáo hạn,12219,0.99487054
+2005,09,Thanh lý tài sản REO,28,0.00227976
+2005,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,24,0.00195408
+2005,02,Bán cho bên thứ ba,8,0.00065136
+2005,03,Bán thiếu dư nợ hoặc xóa nợ,3,0.00024426
+2006,01,Thanh toán trước hạn hoặc đáo hạn,12079,0.98935212
+2006,09,Thanh lý tài sản REO,55,0.00450487
+2006,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,55,0.00450487
+2006,02,Bán cho bên thứ ba,13,0.00106479
+2006,03,Bán thiếu dư nợ hoặc xóa nợ,7,0.00057335
+2007,01,Thanh toán trước hạn hoặc đáo hạn,14824,0.98839845
+2007,09,Thanh lý tài sản REO,110,0.00733431
+2007,02,Bán cho bên thứ ba,27,0.00180024
+2007,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,26,0.00173356
+2007,03,Bán thiếu dư nợ hoặc xóa nợ,11,0.00073343
+2008,01,Thanh toán trước hạn hoặc đáo hạn,19097,0.97433673
+2008,09,Thanh lý tài sản REO,296,0.01510204
+2008,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,112,0.00571429
+2008,03,Bán thiếu dư nợ hoặc xóa nợ,74,0.00377551
+2008,02,Bán cho bên thứ ba,21,0.00107143
+2009,01,Thanh toán trước hạn hoặc đáo hạn,44739,0.97203754
+2009,09,Thanh lý tài sản REO,722,0.01568679
+2009,03,Bán thiếu dư nợ hoặc xóa nợ,288,0.00625733
+2009,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,182,0.00395429
+2009,02,Bán cho bên thứ ba,95,0.00206405
+2010,01,Thanh toán trước hạn hoặc đáo hạn,43926,0.94676265
+2010,09,Thanh lý tài sản REO,1312,0.0282783
+2010,03,Bán thiếu dư nợ hoặc xóa nợ,606,0.01306147
+2010,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,346,0.00745754
+2010,02,Bán cho bên thứ ba,206,0.00444004
+2011,01,Thanh toán trước hạn hoặc đáo hạn,37394,0.92415293
+2011,09,Thanh lý tài sản REO,1618,0.03998715
+2011,03,Bán thiếu dư nợ hoặc xóa nợ,793,0.01959815
+2011,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,330,0.0081556
+2011,02,Bán cho bên thứ ba,328,0.00810617
+2012,01,Thanh toán trước hạn hoặc đáo hạn,57185,0.94641113
+2012,09,Thanh lý tài sản REO,1557,0.02576833
+2012,03,Bán thiếu dư nợ hoặc xóa nợ,977,0.01616934
+2012,02,Bán cho bên thứ ba,397,0.00657035
+2012,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,307,0.00508085
+2013,01,Thanh toán trước hạn hoặc đáo hạn,44790,0.94906132
+2013,09,Thanh lý tài sản REO,1258,0.02665593
+2013,03,Bán thiếu dư nợ hoặc xóa nợ,722,0.01529855
+2013,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,231,0.00489469
+2013,02,Bán cho bên thứ ba,193,0.0040895
+2014,01,Thanh toán trước hạn hoặc đáo hạn,21395,0.91974035
+2014,09,Thanh lý tài sản REO,1085,0.04664259
+2014,02,Bán cho bên thứ ba,319,0.01371335
+2014,03,Bán thiếu dư nợ hoặc xóa nợ,296,0.01272462
+2014,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,100,0.00429886
+2014,15,Bán toàn bộ khoản vay,67,0.00288023
+2015,01,Thanh toán trước hạn hoặc đáo hạn,23281,0.94457743
+2015,09,Thanh lý tài sản REO,536,0.02174707
+2015,02,Bán cho bên thứ ba,360,0.01460624
+2015,15,Bán toàn bộ khoản vay,267,0.01083296
+2015,03,Bán thiếu dư nợ hoặc xóa nợ,180,0.00730312
+2015,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,23,0.00093318
+2016,01,Thanh toán trước hạn hoặc đáo hạn,21578,0.9503215
+2016,09,Thanh lý tài sản REO,378,0.01664758
+2016,15,Bán toàn bộ khoản vay,264,0.01162688
+2016,02,Bán cho bên thứ ba,239,0.01052585
+2016,03,Bán thiếu dư nợ hoặc xóa nợ,135,0.00594557
+2016,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,98,0.00431604
+2016,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,14,0.00061658
+2017,01,Thanh toán trước hạn hoặc đáo hạn,16098,0.94057844
+2017,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,504,0.02944785
+2017,09,Thanh lý tài sản REO,240,0.01402279
+2017,02,Bán cho bên thứ ba,134,0.00782939
+2017,03,Bán thiếu dư nợ hoặc xóa nợ,75,0.00438212
+2017,15,Bán toàn bộ khoản vay,55,0.00321356
+2017,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,9,0.00052585
+2018,01,Thanh toán trước hạn hoặc đáo hạn,12762,0.90318471
+2018,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,1007,0.07126681
+2018,09,Thanh lý tài sản REO,154,0.0108988
+2018,15,Bán toàn bộ khoản vay,88,0.00622788
+2018,02,Bán cho bên thứ ba,87,0.00615711
+2018,03,Bán thiếu dư nợ hoặc xóa nợ,27,0.00191083
+2018,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,5,0.00035386
+2019,01,Thanh toán trước hạn hoặc đáo hạn,11331,0.87959944
+2019,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,1276,0.09905294
+2019,09,Thanh lý tài sản REO,138,0.01071262
+2019,02,Bán cho bên thứ ba,76,0.00589971
+2019,15,Bán toàn bộ khoản vay,30,0.00232883
+2019,03,Bán thiếu dư nợ hoặc xóa nợ,26,0.00201832
+2019,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,5,0.00038814
+2020,01,Thanh toán trước hạn hoặc đáo hạn,15135,0.93230257
+2020,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,904,0.0556856
+2020,09,Thanh lý tài sản REO,78,0.00480473
+2020,15,Bán toàn bộ khoản vay,76,0.00468153
+2020,02,Bán cho bên thứ ba,24,0.00147838
+2020,03,Bán thiếu dư nợ hoặc xóa nợ,15,0.00092399
+2020,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,2,0.0001232
+2021,01,Thanh toán trước hạn hoặc đáo hạn,13866,0.95181219
+2021,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,536,0.03679297
+2021,15,Bán toàn bộ khoản vay,115,0.00789401
+2021,02,Bán cho bên thứ ba,22,0.00151016
+2021,09,Thanh lý tài sản REO,21,0.00144152
+2021,03,Bán thiếu dư nợ hoặc xóa nợ,7,0.00048051
+2021,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,1,0.00006864
+2022,01,Thanh toán trước hạn hoặc đáo hạn,6634,0.96522625
+2022,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,192,0.0279354
+2022,02,Bán cho bên thứ ba,23,0.00334643
+2022,09,Thanh lý tài sản REO,14,0.00203696
+2022,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,5,0.00072748
+2022,03,Bán thiếu dư nợ hoặc xóa nợ,4,0.00058199
+2022,15,Bán toàn bộ khoản vay,1,0.0001455
+2023,01,Thanh toán trước hạn hoặc đáo hạn,4137,0.95963814
+2023,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,67,0.01554164
+2023,15,Bán toàn bộ khoản vay,49,0.01136627
+2023,02,Bán cho bên thứ ba,29,0.00672698
+2023,09,Thanh lý tài sản REO,21,0.00487126
+2023,03,Bán thiếu dư nợ hoặc xóa nợ,7,0.00162375
+2023,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,1,0.00023196
+2024,01,Thanh toán trước hạn hoặc đáo hạn,4016,0.95278766
+2024,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,132,0.03131673
+2024,09,Thanh lý tài sản REO,27,0.00640569
+2024,02,Bán cho bên thứ ba,18,0.00427046
+2024,15,Bán toàn bộ khoản vay,13,0.00308422
+2024,03,Bán thiếu dư nợ hoặc xóa nợ,6,0.00142349
+2024,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,3,0.00071174
+2025,01,Thanh toán trước hạn hoặc đáo hạn,3955,0.95186522
+2025,16,Chứng khoán hóa khoản vay đã trả nợ trở lại,140,0.03369434
+2025,15,Bán toàn bộ khoản vay,23,0.0055355
+2025,02,Bán cho bên thứ ba,16,0.00385078
+2025,09,Thanh lý tài sản REO,16,0.00385078
+2025,03,Bán thiếu dư nợ hoặc xóa nợ,4,0.0009627
+2025,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,1,0.00024067
+2026,01,Thanh toán trước hạn hoặc đáo hạn,1973,0.99545913
+2026,02,Bán cho bên thứ ba,7,0.00353179
+2026,03,Bán thiếu dư nợ hoặc xóa nợ,1,0.00050454
+2026,96,Lỗi thẩm định hoặc quản lý trước sự kiện tín dụng,1,0.00050454
