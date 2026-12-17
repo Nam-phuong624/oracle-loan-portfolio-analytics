@@ -1,0 +1,345 @@
+{
+  "status": "loaded",
+  "origination": {
+    "source_rows": 1325000,
+    "loaded_rows": 1325000,
+    "rejected_rows": 0,
+    "reject_share": 0.0,
+    "by_vintage": {
+      "1999": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 41,
+        "schema_segment_bytes_after_run": 2802778112
+      },
+      "2000": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 42,
+        "schema_segment_bytes_after_run": 2825846784
+      },
+      "2001": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 43,
+        "schema_segment_bytes_after_run": 2852061184
+      },
+      "2002": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 44,
+        "schema_segment_bytes_after_run": 2876178432
+      },
+      "2003": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 45,
+        "schema_segment_bytes_after_run": 2900295680
+      },
+      "2004": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 46,
+        "schema_segment_bytes_after_run": 2924412928
+      },
+      "2005": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 47,
+        "schema_segment_bytes_after_run": 2924412928
+      },
+      "2006": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 48,
+        "schema_segment_bytes_after_run": 2950627328
+      },
+      "2007": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 49,
+        "schema_segment_bytes_after_run": 2972647424
+      },
+      "2008": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 50,
+        "schema_segment_bytes_after_run": 3003056128
+      },
+      "2009": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 51,
+        "schema_segment_bytes_after_run": 3021930496
+      },
+      "2010": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 52,
+        "schema_segment_bytes_after_run": 3051290624
+      },
+      "2011": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 53,
+        "schema_segment_bytes_after_run": 3076456448
+      },
+      "2012": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 54,
+        "schema_segment_bytes_after_run": 3104768000
+      },
+      "2013": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 55,
+        "schema_segment_bytes_after_run": 3130982400
+      },
+      "2014": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 56,
+        "schema_segment_bytes_after_run": 3149856768
+      },
+      "2015": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 57,
+        "schema_segment_bytes_after_run": 3177119744
+      },
+      "2016": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 58,
+        "schema_segment_bytes_after_run": 3203399680
+      },
+      "2018": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 59,
+        "schema_segment_bytes_after_run": 3230859264
+      },
+      "2019": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 60,
+        "schema_segment_bytes_after_run": 3259432960
+      },
+      "2020": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 81,
+        "schema_segment_bytes_after_run": 3287482368
+      },
+      "2021": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 82,
+        "schema_segment_bytes_after_run": 3307470848
+      },
+      "2022": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 83,
+        "schema_segment_bytes_after_run": 3334799360
+      },
+      "2023": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 84,
+        "schema_segment_bytes_after_run": 3365339136
+      },
+      "2024": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 85,
+        "schema_segment_bytes_after_run": 3393781760
+      },
+      "2025": {
+        "source_rows": 50000,
+        "loaded_rows": 50000,
+        "rejected_rows": 0,
+        "run_id": 86,
+        "schema_segment_bytes_after_run": 3423338496
+      },
+      "2026": {
+        "source_rows": 25000,
+        "loaded_rows": 25000,
+        "rejected_rows": 0,
+        "run_id": 87,
+        "schema_segment_bytes_after_run": 3431792640
+      }
+    }
+  },
+  "performance": {
+    "source_rows": 35438657,
+    "loaded_rows": 35438657,
+    "rejected_rows": 0,
+    "reject_share": 0.0,
+    "by_vintage": {
+      "2003": {
+        "source_rows": 4080343,
+        "loaded_rows": 4080343,
+        "rejected_rows": 0,
+        "run_id": 89,
+        "schema_segment_bytes_after_run": 4118937600
+      },
+      "2004": {
+        "source_rows": 3988198,
+        "loaded_rows": 3988198,
+        "rejected_rows": 0,
+        "run_id": 90,
+        "schema_segment_bytes_after_run": 4488298496
+      },
+      "2005": {
+        "source_rows": 3880689,
+        "loaded_rows": 3880689,
+        "rejected_rows": 0,
+        "run_id": 88,
+        "schema_segment_bytes_after_run": 3662872576
+      },
+      "2006": {
+        "source_rows": 3206738,
+        "loaded_rows": 3206738,
+        "rejected_rows": 0,
+        "run_id": 91,
+        "schema_segment_bytes_after_run": 5032181760
+      },
+      "2007": {
+        "source_rows": 3015985,
+        "loaded_rows": 3015985,
+        "rejected_rows": 0,
+        "run_id": 92,
+        "schema_segment_bytes_after_run": 5423038464
+      },
+      "2008": {
+        "source_rows": 2459814,
+        "loaded_rows": 2459814,
+        "rejected_rows": 0,
+        "run_id": 93,
+        "schema_segment_bytes_after_run": 5737414656
+      },
+      "2009": {
+        "source_rows": 3166993,
+        "loaded_rows": 3166993,
+        "rejected_rows": 0,
+        "run_id": 94,
+        "schema_segment_bytes_after_run": 6085672960
+      },
+      "2010": {
+        "source_rows": 3455416,
+        "loaded_rows": 3455416,
+        "rejected_rows": 0,
+        "run_id": 95,
+        "schema_segment_bytes_after_run": 6499991552
+      },
+      "2011": {
+        "source_rows": 3645574,
+        "loaded_rows": 3645574,
+        "rejected_rows": 0,
+        "run_id": 96,
+        "schema_segment_bytes_after_run": 7033192448
+      },
+      "2012": {
+        "source_rows": 4538907,
+        "loaded_rows": 4538907,
+        "rejected_rows": 0,
+        "run_id": 97,
+        "schema_segment_bytes_after_run": 7680491520
+      }
+    }
+  },
+  "other_table_counts": {
+    "loan_termination": 474799,
+    "loan_loss": 17625,
+    "err$_loan": 0,
+    "err$_loan_month": 0
+  },
+  "reload_2005": {
+    "runs": [
+      {
+        "run_id": 21,
+        "rows_processed": 3880689
+      },
+      {
+        "run_id": 88,
+        "rows_processed": 3880689
+      }
+    ],
+    "before": {
+      "loan_month": {
+        "rows": 3880689,
+        "sum_current_upb": "552317134499.28"
+      },
+      "loan_termination": {
+        "rows": 48844,
+        "sum_removal_upb": "6986458168.32"
+      },
+      "loan_loss": {
+        "rows": 2852,
+        "sum_actual_loss": "202636852.84"
+      },
+      "loan_rows": 50000
+    },
+    "after": {
+      "loan_rows": 50000,
+      "loan_month": {
+        "rows": 3880689,
+        "sum_current_upb": "552317134499.28"
+      },
+      "loan_termination": {
+        "rows": 48844,
+        "sum_removal_upb": "6986458168.32"
+      },
+      "loan_loss": {
+        "rows": 2852,
+        "sum_actual_loss": "202636852.84"
+      }
+    }
+  },
+  "segment_bytes": 7680491520,
+  "segment_gib": 7.153015,
+  "stats": {
+    "run_id": 98,
+    "last_analyzed": {
+      "loan": "2026-12-17 07:53:47",
+      "loan_loss": "2026-12-17 07:54:05",
+      "loan_month": "2026-12-17 07:55:42",
+      "loan_termination": "2026-12-17 07:58:13"
+    }
+  },
+  "insert_plan_operations": {
+    "temporary_stage": [
+      "LOAD AS SELECT"
+    ],
+    "monthly_target": [
+      "LOAD TABLE CONVENTIONAL"
+    ]
+  }
+}
