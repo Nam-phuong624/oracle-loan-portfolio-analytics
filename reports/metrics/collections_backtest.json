@@ -1,0 +1,105 @@
+{
+  "training": [
+    {
+      "period": "2007-06-01",
+      "loans": 175964,
+      "events": 1311,
+      "coefficients": {
+        "intercept": -4.7587580442562585,
+        "delinquency": 1.3890420903629326,
+        "prior_delinquency": -0.3051049286719995,
+        "recent_peak": 1.4902393900731532,
+        "credit_risk": 1.038286666645473,
+        "leverage": 1.3416569811849286,
+        "age_years": -0.19430472427840012,
+        "modified": 0.9383550426178265,
+        "missing_prior": -0.6886360757702547
+      }
+    },
+    {
+      "period": "2015-06-01",
+      "loans": 155201,
+      "events": 3906,
+      "coefficients": {
+        "intercept": -5.5493387830110725,
+        "delinquency": 1.4966954179941265,
+        "prior_delinquency": -0.36663959829118953,
+        "recent_peak": 0.695697038531036,
+        "credit_risk": 0.702382120668432,
+        "leverage": 0.6232963205536838,
+        "age_years": 0.07097301285260321,
+        "modified": 1.4631115968798492,
+        "missing_prior": -0.9512766633386592
+      }
+    }
+  ],
+  "backtest": [
+    {
+      "period": "2008-06-01",
+      "training_period": "2007-06-01",
+      "scored_loans": 210087,
+      "events": 3613,
+      "auc": 0.9356915744732974,
+      "brier_score": 0.009504765889965633,
+      "queue_loans": 1850,
+      "queue_by_strategy": [
+        {
+          "strategy": "CONTACT",
+          "loans": 500,
+          "capacity": 500
+        },
+        {
+          "strategy": "MONITOR",
+          "loans": 1000,
+          "capacity": 1000
+        },
+        {
+          "strategy": "SPECIALIST",
+          "loans": 100,
+          "capacity": 100
+        },
+        {
+          "strategy": "WORKOUT",
+          "loans": 250,
+          "capacity": 250
+        }
+      ],
+      "top_decile_avg_expected_loss": 105246.01654054054,
+      "bottom_decile_avg_expected_loss": 1293.7145405405406
+    },
+    {
+      "period": "2016-06-01",
+      "training_period": "2015-06-01",
+      "scored_loans": 133237,
+      "events": 2877,
+      "auc": 0.9799248768923428,
+      "brier_score": 0.00690549874405291,
+      "queue_loans": 1850,
+      "queue_by_strategy": [
+        {
+          "strategy": "CONTACT",
+          "loans": 500,
+          "capacity": 500
+        },
+        {
+          "strategy": "MONITOR",
+          "loans": 1000,
+          "capacity": 1000
+        },
+        {
+          "strategy": "SPECIALIST",
+          "loans": 100,
+          "capacity": 100
+        },
+        {
+          "strategy": "WORKOUT",
+          "loans": 250,
+          "capacity": 250
+        }
+      ],
+      "top_decile_avg_expected_loss": 103996.66135135136,
+      "bottom_decile_avg_expected_loss": 2202.407189189189
+    }
+  ],
+  "schema_segment_bytes": 7729250304
+}
