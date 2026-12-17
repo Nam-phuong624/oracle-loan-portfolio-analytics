@@ -1,0 +1,247 @@
+{
+  "scenarios": [
+    {
+      "scenario_code": "BASE",
+      "roll_from": "2013-01-01",
+      "roll_through": "2019-12-01"
+    },
+    {
+      "scenario_code": "ADVERSE",
+      "roll_from": "2008-01-01",
+      "roll_through": "2008-12-01"
+    },
+    {
+      "scenario_code": "SEVERE",
+      "roll_from": "2009-01-01",
+      "roll_through": "2009-12-01"
+    }
+  ],
+  "periods": [
+    {
+      "period": "2009-12-01",
+      "results": [
+        {
+          "scenario_code": "BASE",
+          "stage": null,
+          "loans": 231421,
+          "ead_usd": 37871537237.43,
+          "ecl_usd": 795661180.08,
+          "min_pd_12m": 0.00984929479497,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "BASE",
+          "stage": 1,
+          "loans": 217046,
+          "ead_usd": 35227636995.2,
+          "ecl_usd": 122738874.27,
+          "min_pd_12m": 0.00984929479497,
+          "max_pd_12m": 0.00984929479497
+        },
+        {
+          "scenario_code": "BASE",
+          "stage": 2,
+          "loans": 6731,
+          "ead_usd": 1147625960.94,
+          "ecl_usd": 120628820.81,
+          "min_pd_12m": 0.17462369658575,
+          "max_pd_12m": 0.53615957710909
+        },
+        {
+          "scenario_code": "BASE",
+          "stage": 3,
+          "loans": 7644,
+          "ead_usd": 1496274281.29,
+          "ecl_usd": 552293485,
+          "min_pd_12m": 1,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": null,
+          "loans": 231421,
+          "ead_usd": 37871537237.43,
+          "ecl_usd": 914209322.96,
+          "min_pd_12m": 0.01651545410087,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": 1,
+          "loans": 217046,
+          "ead_usd": 35227636995.2,
+          "ecl_usd": 205810492.49,
+          "min_pd_12m": 0.01651545410087,
+          "max_pd_12m": 0.01651545410087
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": 2,
+          "loans": 6731,
+          "ead_usd": 1147625960.94,
+          "ecl_usd": 156105345.47,
+          "min_pd_12m": 0.24044452127798,
+          "max_pd_12m": 0.66214533213484
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": 3,
+          "loans": 7644,
+          "ead_usd": 1496274281.29,
+          "ecl_usd": 552293485,
+          "min_pd_12m": 1,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": null,
+          "loans": 231421,
+          "ead_usd": 37871537237.43,
+          "ecl_usd": 1106952540.16,
+          "min_pd_12m": 0.02836549567102,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": 1,
+          "loans": 217046,
+          "ead_usd": 35227636995.2,
+          "ecl_usd": 353482060.49,
+          "min_pd_12m": 0.02836549567102,
+          "max_pd_12m": 0.02836549567102
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": 2,
+          "loans": 6731,
+          "ead_usd": 1147625960.94,
+          "ecl_usd": 201176994.67,
+          "min_pd_12m": 0.35053947474238,
+          "max_pd_12m": 0.76419643300707
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": 3,
+          "loans": 7644,
+          "ead_usd": 1496274281.29,
+          "ecl_usd": 552293485,
+          "min_pd_12m": 1,
+          "max_pd_12m": 1
+        }
+      ]
+    },
+    {
+      "period": "2019-12-01",
+      "results": [
+        {
+          "scenario_code": "BASE",
+          "stage": null,
+          "loans": 77538,
+          "ead_usd": 9416000882.71,
+          "ecl_usd": 113112396.31,
+          "min_pd_12m": 0.00984929479497,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "BASE",
+          "stage": 1,
+          "loans": 75000,
+          "ead_usd": 9070315367.27,
+          "ecl_usd": 30737565.69,
+          "min_pd_12m": 0.00984929479497,
+          "max_pd_12m": 0.00984929479497
+        },
+        {
+          "scenario_code": "BASE",
+          "stage": 2,
+          "loans": 1633,
+          "ead_usd": 204423386.26,
+          "ecl_usd": 21663098.53,
+          "min_pd_12m": 0.17462369658575,
+          "max_pd_12m": 0.53615957710909
+        },
+        {
+          "scenario_code": "BASE",
+          "stage": 3,
+          "loans": 905,
+          "ead_usd": 141262129.18,
+          "ecl_usd": 60711732.09,
+          "min_pd_12m": 1,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": null,
+          "loans": 77538,
+          "ead_usd": 9416000882.71,
+          "ecl_usd": 140607994.5,
+          "min_pd_12m": 0.01651545410087,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": 1,
+          "loans": 75000,
+          "ead_usd": 9070315367.27,
+          "ecl_usd": 51541239,
+          "min_pd_12m": 0.01651545410087,
+          "max_pd_12m": 0.01651545410087
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": 2,
+          "loans": 1633,
+          "ead_usd": 204423386.26,
+          "ecl_usd": 28355023.41,
+          "min_pd_12m": 0.24044452127798,
+          "max_pd_12m": 0.66214533213484
+        },
+        {
+          "scenario_code": "ADVERSE",
+          "stage": 3,
+          "loans": 905,
+          "ead_usd": 141262129.18,
+          "ecl_usd": 60711732.09,
+          "min_pd_12m": 1,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": null,
+          "loans": 77538,
+          "ead_usd": 9416000882.71,
+          "ecl_usd": 186678568.27,
+          "min_pd_12m": 0.02836549567102,
+          "max_pd_12m": 1
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": 1,
+          "loans": 75000,
+          "ead_usd": 9070315367.27,
+          "ecl_usd": 88522711.08,
+          "min_pd_12m": 0.02836549567102,
+          "max_pd_12m": 0.02836549567102
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": 2,
+          "loans": 1633,
+          "ead_usd": 204423386.26,
+          "ecl_usd": 37444125.1,
+          "min_pd_12m": 0.35053947474238,
+          "max_pd_12m": 0.76419643300707
+        },
+        {
+          "scenario_code": "SEVERE",
+          "stage": 3,
+          "loans": 905,
+          "ead_usd": 141262129.18,
+          "ecl_usd": 60711732.09,
+          "min_pd_12m": 1,
+          "max_pd_12m": 1
+        }
+      ]
+    }
+  ]
+}
