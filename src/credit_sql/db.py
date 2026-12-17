@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import re
 from collections.abc import Iterator, Mapping
+from decimal import Decimal
 from pathlib import Path
 
 import oracledb
@@ -74,6 +75,13 @@ def connect(
     )
     connection.call_timeout = 30 * 60 * 1000
     return connection
+
+
+def number_as_decimal(cursor: oracledb.Cursor, metadata: oracledb.FetchInfo):
+    """Đọc Oracle NUMBER mà không làm tròn qua float."""
+    if metadata.type_code == oracledb.DB_TYPE_NUMBER:
+        return cursor.var(Decimal, arraysize=cursor.arraysize)
+    return None
 
 
 def split_sql(script: str) -> Iterator[str]:

@@ -10,17 +10,11 @@ from typing import TextIO
 
 import oracledb
 
-from credit_sql.db import ROOT, connect, split_sql
+from credit_sql.db import ROOT, connect, number_as_decimal, split_sql
 
 
 QUERY_DIR = ROOT / "sql" / "50_analytics"
 REPORT_DIR = ROOT / "reports" / "analytics"
-
-
-def _number_as_decimal(cursor: oracledb.Cursor, metadata: oracledb.FetchInfo):
-    if metadata.type_code == oracledb.DB_TYPE_NUMBER:
-        return cursor.var(Decimal, arraysize=cursor.arraysize)
-    return None
 
 
 def _write_query(cursor: oracledb.Cursor, path: Path, output: TextIO) -> int:
@@ -60,7 +54,7 @@ def export_reports(
         with connection.cursor() as cursor:
             cursor.execute("SET TRANSACTION READ ONLY")
             try:
-                cursor.outputtypehandler = _number_as_decimal
+                cursor.outputtypehandler = number_as_decimal
                 for path in queries:
                     filename = f"{path.stem}.csv"
                     try:

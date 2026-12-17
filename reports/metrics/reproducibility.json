@@ -1,0 +1,80 @@
+{
+  "vintage": 2005,
+  "command": "python -m credit_sql.rebuild --vintage 2005",
+  "before": {
+    "loan": {
+      "rows": 50000,
+      "sum_usd": "8483003000.00"
+    },
+    "loan_month": {
+      "rows": 3880689,
+      "sum_usd": "552317134499.28"
+    },
+    "loan_termination": {
+      "rows": 48844,
+      "sum_usd": "6986458168.32"
+    },
+    "loan_loss": {
+      "rows": 2852,
+      "sum_usd": "202636852.84"
+    },
+    "mart_portfolio_month": {
+      "rows": 2108,
+      "sha256": "b0e84407fee37f3169dc533ff641f1938361cb8b85282466f86bf8400a18216e"
+    },
+    "mart_roll_rate": {
+      "rows": 8273,
+      "sha256": "6491699d74d90c5291ee47102377899b80aba31675c29d5c12f8f3ea5eab2fb4"
+    },
+    "mart_vintage": {
+      "rows": 2275,
+      "sha256": "895a88796a95784657420f7686cd6994d9e481e413fe271013fca83f741dc5cf"
+    },
+    "mart_loss_severity": {
+      "rows": 64,
+      "sha256": "b6d1b13fb65f8b2862b2c87e10ee2da03f65e10d6c079f8bdcd9abda2289d921"
+    },
+    "mart_workout": {
+      "rows": 2,
+      "sha256": "d5ee9245bd2f4d6f362ad724120554c947e76299afb19aa144298a26e1173313"
+    }
+  },
+  "after": {
+    "loan": {
+      "rows": 50000,
+      "sum_usd": "8483003000.00"
+    },
+    "loan_month": {
+      "rows": 3880689,
+      "sum_usd": "552317134499.28"
+    },
+    "loan_termination": {
+      "rows": 48844,
+      "sum_usd": "6986458168.32"
+    },
+    "loan_loss": {
+      "rows": 2852,
+      "sum_usd": "202636852.84"
+    },
+    "mart_portfolio_month": {
+      "rows": 2108,
+      "sha256": "b0e84407fee37f3169dc533ff641f1938361cb8b85282466f86bf8400a18216e"
+    },
+    "mart_roll_rate": {
+      "rows": 8273,
+      "sha256": "6491699d74d90c5291ee47102377899b80aba31675c29d5c12f8f3ea5eab2fb4"
+    },
+    "mart_vintage": {
+      "rows": 2275,
+      "sha256": "895a88796a95784657420f7686cd6994d9e481e413fe271013fca83f741dc5cf"
+    },
+    "mart_loss_severity": {
+      "rows": 64,
+      "sha256": "b6d1b13fb65f8b2862b2c87e10ee2da03f65e10d6c079f8bdcd9abda2289d921"
+    },
+    "mart_workout": {
+      "rows": 2,
+      "sha256": "d5ee9245bd2f4d6f362ad724120554c947e76299afb19aa144298a26e1173313"
+    }
+  }
+}
