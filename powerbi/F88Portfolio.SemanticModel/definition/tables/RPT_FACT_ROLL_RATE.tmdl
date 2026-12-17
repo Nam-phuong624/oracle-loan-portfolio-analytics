@@ -1,0 +1,58 @@
+table RPT_FACT_ROLL_RATE
+	lineageTag: f8faf8f5-91b9-5367-a3fc-abe392cc0508
+
+	measure 'Số lượt chuyển nhóm' =
+			SUM ( RPT_FACT_ROLL_RATE[LOAN_COUNT] )
+		formatString: #,0
+		lineageTag: c57da8db-6a26-554f-96df-4057f4734d1d
+
+	measure 'Số lượt tại nhóm xuất phát' =
+			CALCULATE ( [Số lượt chuyển nhóm], REMOVEFILTERS ( RPT_FACT_ROLL_RATE[TO_BUCKET] ) )
+		formatString: #,0
+		lineageTag: 93971574-6e4f-54b5-a0d1-a9ac6db073b3
+
+	measure 'Tỷ lệ chuyển nhóm' =
+			DIVIDE ( [Số lượt chuyển nhóm], [Số lượt tại nhóm xuất phát] )
+		formatString: 0.00%
+		lineageTag: 6d71b24b-91a9-524b-be85-bb520691fe7a
+
+	column PERIOD
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3d266417-c095-5a8b-a8d0-a31b78e39e0e
+		summarizeBy: none
+		sourceColumn: PERIOD
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FROM_BUCKET
+		dataType: string
+		lineageTag: 08d3c9d5-4f34-546f-819f-9d7a74bbd28c
+		summarizeBy: none
+		sourceColumn: FROM_BUCKET
+
+	column TO_BUCKET
+		dataType: string
+		lineageTag: ad4e8a9f-be0c-5aa3-a603-f483cd3319a0
+		summarizeBy: none
+		sourceColumn: TO_BUCKET
+
+	column LOAN_COUNT
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2d4d9f34-075c-5642-acf9-cb36d4faff74
+		summarizeBy: sum
+		sourceColumn: LOAN_COUNT
+
+	partition RPT_FACT_ROLL_RATE = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_FACT_ROLL_RATE"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"PERIOD", type date}, {"FROM_BUCKET", type text}, {"TO_BUCKET", type text}, {"LOAN_COUNT", Int64.Type}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

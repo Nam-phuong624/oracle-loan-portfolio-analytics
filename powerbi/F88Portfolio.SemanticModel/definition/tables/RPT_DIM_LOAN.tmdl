@@ -1,0 +1,49 @@
+table RPT_DIM_LOAN
+	lineageTag: da474d70-4e8f-5460-8f8d-4e75e18e7f04
+
+	column LOAN_ID
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: c268cf3a-56a7-55d7-bac2-72739a3cfe9f
+		summarizeBy: none
+		sourceColumn: LOAN_ID
+
+	column VINTAGE_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: d6998f70-2f6e-55f3-9d08-69aa34b3b369
+		summarizeBy: none
+		sourceColumn: VINTAGE_YEAR
+
+	column PROPERTY_STATE
+		dataType: string
+		lineageTag: a60beaed-0250-56fa-8287-d0934589141b
+		summarizeBy: none
+		sourceColumn: PROPERTY_STATE
+
+	column PROPERTY_TYPE
+		dataType: string
+		lineageTag: 0cfa839c-e5f4-5c5e-82a7-95a51cc9887e
+		summarizeBy: none
+		sourceColumn: PROPERTY_TYPE
+
+	column LOAN_PURPOSE
+		dataType: string
+		lineageTag: 1f2fb36e-b680-5a97-9dff-ad102e32811b
+		summarizeBy: none
+		sourceColumn: LOAN_PURPOSE
+
+	partition RPT_DIM_LOAN = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_DIM_LOAN"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"LOAN_ID", Int64.Type}, {"VINTAGE_YEAR", Int64.Type}, {"PROPERTY_STATE", type text}, {"PROPERTY_TYPE", type text}, {"LOAN_PURPOSE", type text}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

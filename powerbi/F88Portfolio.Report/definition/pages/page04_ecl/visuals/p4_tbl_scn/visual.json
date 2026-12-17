@@ -1,0 +1,260 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p4_tbl_scn",
+  "position": {
+    "x": 736,
+    "y": 220,
+    "z": 10,
+    "height": 476,
+    "width": 520,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RPT_DIM_DATE"
+                    }
+                  },
+                  "Property": "MONTH_START"
+                }
+              },
+              "queryRef": "RPT_DIM_DATE.MONTH_START",
+              "nativeQueryRef": "MONTH_START",
+              "displayName": "Kỳ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RPT_DIM_SCENARIO"
+                    }
+                  },
+                  "Property": "SCENARIO_CODE"
+                }
+              },
+              "queryRef": "RPT_DIM_SCENARIO.SCENARIO_CODE",
+              "nativeQueryRef": "SCENARIO_CODE",
+              "displayName": "Kịch bản"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RPT_FACT_ECL"
+                    }
+                  },
+                  "Property": "Dư nợ EAD"
+                }
+              },
+              "queryRef": "RPT_FACT_ECL.Dư nợ EAD",
+              "nativeQueryRef": "Dư nợ EAD",
+              "displayName": "EAD (USD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RPT_FACT_ECL"
+                    }
+                  },
+                  "Property": "Dự phòng ECL"
+                }
+              },
+              "queryRef": "RPT_FACT_ECL.Dự phòng ECL",
+              "nativeQueryRef": "Dự phòng ECL",
+              "displayName": "ECL (USD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RPT_FACT_ECL"
+                    }
+                  },
+                  "Property": "Tỷ lệ ECL trên EAD"
+                }
+              },
+              "queryRef": "RPT_FACT_ECL.Tỷ lệ ECL trên EAD",
+              "nativeQueryRef": "Tỷ lệ ECL trên EAD",
+              "displayName": "ECL/EAD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RPT_FACT_ECL"
+                    }
+                  },
+                  "Property": "PD 12 tháng theo EAD"
+                }
+              },
+              "queryRef": "RPT_FACT_ECL.PD 12 tháng theo EAD",
+              "nativeQueryRef": "PD 12 tháng theo EAD",
+              "displayName": "PD 12m"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "RPT_DIM_DATE"
+                  }
+                },
+                "Property": "MONTH_START"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bảng tổng hợp ECL theo kỳ và kịch bản'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

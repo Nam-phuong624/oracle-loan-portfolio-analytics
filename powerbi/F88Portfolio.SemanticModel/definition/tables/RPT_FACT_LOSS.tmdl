@@ -1,0 +1,72 @@
+table RPT_FACT_LOSS
+	lineageTag: 3c059389-e030-50e5-ba00-eb07409a6507
+
+	measure 'Số khoản có tổn thất công bố' =
+			COUNTROWS ( RPT_FACT_LOSS )
+		formatString: #,0
+		lineageTag: b52eb72b-6092-522e-9a45-68ae4606217c
+
+	measure 'Tổn thất ròng' =
+			SUM ( RPT_FACT_LOSS[ACTUAL_LOSS] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 58bee1cc-fb58-5a6d-9ef9-e29207e64d68
+
+	measure 'Dư nợ khi kết thúc' =
+			SUM ( RPT_FACT_LOSS[REMOVAL_UPB] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 3cf2a3d9-46a8-5171-b9a7-dc728de564f7
+
+	measure 'Mức độ tổn thất' =
+			DIVIDE ( [Tổn thất ròng], [Dư nợ khi kết thúc] )
+		formatString: 0.00%
+		lineageTag: 6fadeb6c-d5ea-55a7-b69e-192dc29a1a62
+
+	column LOAN_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e75c6ecb-3743-5a69-b4f4-c38e7a9c7d34
+		summarizeBy: none
+		sourceColumn: LOAN_ID
+
+	column PERIOD
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a2a1ab84-7b48-5cfe-87ef-e366552e8c1f
+		summarizeBy: none
+		sourceColumn: PERIOD
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ZERO_BALANCE_CODE
+		dataType: string
+		lineageTag: 604d143f-4f40-524d-8aa0-f17686a671df
+		summarizeBy: none
+		sourceColumn: ZERO_BALANCE_CODE
+
+	column ACTUAL_LOSS
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: dcdfc3ce-dfe5-58cb-b0b5-29d0920d274f
+		summarizeBy: sum
+		sourceColumn: ACTUAL_LOSS
+
+	column REMOVAL_UPB
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a716f8e0-af93-5843-83de-629f5580c7f7
+		summarizeBy: sum
+		sourceColumn: REMOVAL_UPB
+
+	partition RPT_FACT_LOSS = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_FACT_LOSS"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"LOAN_ID", Int64.Type}, {"PERIOD", type date}, {"ZERO_BALANCE_CODE", type text}, {"ACTUAL_LOSS", Currency.Type}, {"REMOVAL_UPB", Currency.Type}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

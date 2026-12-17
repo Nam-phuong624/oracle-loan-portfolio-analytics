@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+	annotation PBI_QueryOrder = ["OracleServer", "OracleService", "RPT_DIM_DATE", "RPT_DIM_LOAN", "RPT_DIM_SCENARIO", "RPT_FACT_PORTFOLIO_MONTH", "RPT_FACT_ROLL_RATE", "RPT_FACT_VINTAGE", "RPT_FACT_LOSS", "RPT_FACT_ECL"]
+
+ref table RPT_DIM_DATE
+ref table RPT_DIM_LOAN
+ref table RPT_DIM_SCENARIO
+ref table RPT_FACT_PORTFOLIO_MONTH
+ref table RPT_FACT_ROLL_RATE
+ref table RPT_FACT_VINTAGE
+ref table RPT_FACT_LOSS
+ref table RPT_FACT_ECL
+
+ref expression OracleServer
+ref expression OracleService

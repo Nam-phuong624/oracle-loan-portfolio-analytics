@@ -1,0 +1,5 @@
+expression OracleServer = "localhost:1521" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: dc3368ba-3a58-5e2f-bf51-55cbe59085eb
+
+expression OracleService = "FREEPDB1" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d90424c9-5b84-516b-bd42-1d31ab0eb92b

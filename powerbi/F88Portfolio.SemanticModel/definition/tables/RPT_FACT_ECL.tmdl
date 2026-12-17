@@ -1,0 +1,116 @@
+table RPT_FACT_ECL
+	lineageTag: f58521d3-4b10-51a3-ac5c-20617c325504
+
+	measure 'Kỳ ECL' =
+			IF (
+			    HASONEVALUE ( RPT_DIM_SCENARIO[SCENARIO_CODE] ),
+			    CALCULATE (
+			        MAX ( RPT_FACT_ECL[PERIOD] ),
+			        REMOVEFILTERS ( RPT_DIM_LOAN ),
+			        REMOVEFILTERS ( RPT_FACT_ECL[STAGE] )
+			    )
+			)
+		formatString: yyyy-MM
+		lineageTag: 2a315ed7-3dcd-5c5f-badc-69c136073385
+
+	measure 'Dư nợ EAD' =
+			VAR KyChot = [Kỳ ECL]
+			RETURN
+			    CALCULATE ( SUM ( RPT_FACT_ECL[EAD] ), KEEPFILTERS ( RPT_FACT_ECL[PERIOD] = KyChot ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0863ae0f-2241-562d-a2b4-d85a502e320b
+
+	measure 'Dự phòng ECL' =
+			VAR KyChot = [Kỳ ECL]
+			RETURN
+			    CALCULATE ( SUM ( RPT_FACT_ECL[ECL] ), KEEPFILTERS ( RPT_FACT_ECL[PERIOD] = KyChot ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f6705928-d1a5-59b8-8968-5631ac5aace6
+
+	measure 'Tỷ lệ ECL trên EAD' =
+			DIVIDE ( [Dự phòng ECL], [Dư nợ EAD] )
+		formatString: 0.00%
+		lineageTag: 40ae82b5-10b6-560d-af98-93ee590e49dc
+
+	measure 'PD 12 tháng theo EAD' =
+			VAR KyChot = [Kỳ ECL]
+			VAR TongPdEad =
+			    CALCULATE (
+			        SUMX ( RPT_FACT_ECL, RPT_FACT_ECL[PD_12M] * RPT_FACT_ECL[EAD] ),
+			        KEEPFILTERS ( RPT_FACT_ECL[PERIOD] = KyChot )
+			    )
+			RETURN
+			    DIVIDE ( TongPdEad, [Dư nợ EAD] )
+		formatString: 0.00%
+		lineageTag: 4ee9ff69-37ba-53e0-8ead-fe66d61685ba
+
+	column PERIOD
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 1d70257b-a557-56b6-8348-9c16d93178d1
+		summarizeBy: none
+		sourceColumn: PERIOD
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SCENARIO_CODE
+		dataType: string
+		lineageTag: aed03cc5-6ffa-5624-a085-5f355bb4dcf5
+		summarizeBy: none
+		sourceColumn: SCENARIO_CODE
+
+	column LOAN_ID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8734304-8be6-551d-aa4a-4f79445d222b
+		summarizeBy: none
+		sourceColumn: LOAN_ID
+
+	column STAGE
+		dataType: int64
+		formatString: 0
+		lineageTag: 0831bbf7-ee2e-5d51-84a5-4f1c40258b71
+		summarizeBy: none
+		sourceColumn: STAGE
+
+	column PD_12M
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bd8e1e10-798e-5347-aef2-0b3f5d82a57e
+		summarizeBy: average
+		sourceColumn: PD_12M
+
+	column LGD
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 096e95d6-6e72-57f6-9bc1-f1bef97b28b8
+		summarizeBy: average
+		sourceColumn: LGD
+
+	column EAD
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a8bc4c7c-ae38-59ff-a710-52740b4c5fd6
+		summarizeBy: sum
+		sourceColumn: EAD
+
+	column ECL
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 99610bec-b685-5fd5-a190-79f64b65f1e6
+		summarizeBy: sum
+		sourceColumn: ECL
+
+	partition RPT_FACT_ECL = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_FACT_ECL"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"PERIOD", type date}, {"SCENARIO_CODE", type text}, {"LOAN_ID", Int64.Type}, {"STAGE", Int64.Type}, {"PD_12M", type number}, {"LGD", type number}, {"EAD", Currency.Type}, {"ECL", Currency.Type}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

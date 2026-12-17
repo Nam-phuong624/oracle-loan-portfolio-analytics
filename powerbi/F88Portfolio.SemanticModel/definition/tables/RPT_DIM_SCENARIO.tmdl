@@ -1,0 +1,54 @@
+table RPT_DIM_SCENARIO
+	lineageTag: 5891b353-a46c-5730-9b0e-63692889db7d
+
+	column SCENARIO_CODE
+		dataType: string
+		isKey
+		sortByColumn: SCENARIO_ORDER
+		lineageTag: ba876139-5f7d-52f7-8213-c1e769bd8d14
+		summarizeBy: none
+		sourceColumn: SCENARIO_CODE
+
+	column ROLL_FROM
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 0d5f14f6-2456-5d53-8cb7-cd87413d634b
+		summarizeBy: none
+		sourceColumn: ROLL_FROM
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ROLL_THROUGH
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b18b8520-94a0-5d3c-865e-6b39432d5dc8
+		summarizeBy: none
+		sourceColumn: ROLL_THROUGH
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DESCRIPTION
+		dataType: string
+		lineageTag: 83cd3736-a14e-5b95-b251-37df5be6961c
+		summarizeBy: none
+		sourceColumn: DESCRIPTION
+
+	column SCENARIO_ORDER
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e153644-7dc2-5c8e-832b-bdbb5315af22
+		summarizeBy: none
+		sourceColumn: SCENARIO_ORDER
+
+	partition RPT_DIM_SCENARIO = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_DIM_SCENARIO"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"SCENARIO_CODE", type text}, {"ROLL_FROM", type date}, {"ROLL_THROUGH", type date}, {"DESCRIPTION", type text}, {"SCENARIO_ORDER", Int64.Type}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,27 @@
+relationship 0dc92dd7-f941-51ab-9ff4-d793d9dcba6d
+	fromColumn: RPT_FACT_PORTFOLIO_MONTH.PERIOD
+	toColumn: RPT_DIM_DATE.CALENDAR_DATE
+
+relationship 719a1e29-e3d5-5da8-be6f-6b6b8aa1e6a9
+	fromColumn: RPT_FACT_ROLL_RATE.PERIOD
+	toColumn: RPT_DIM_DATE.CALENDAR_DATE
+
+relationship 65a531fd-61b6-5c45-b429-1711052f9722
+	fromColumn: RPT_FACT_LOSS.PERIOD
+	toColumn: RPT_DIM_DATE.CALENDAR_DATE
+
+relationship 854403b3-11d5-5708-a284-73ff9be7ee3a
+	fromColumn: RPT_FACT_ECL.PERIOD
+	toColumn: RPT_DIM_DATE.CALENDAR_DATE
+
+relationship 665c46d8-c53b-5869-a7c7-eda67456ab6b
+	fromColumn: RPT_FACT_LOSS.LOAN_ID
+	toColumn: RPT_DIM_LOAN.LOAN_ID
+
+relationship c70c07de-da47-5ce2-8754-3507ac72324a
+	fromColumn: RPT_FACT_ECL.LOAN_ID
+	toColumn: RPT_DIM_LOAN.LOAN_ID
+
+relationship 10e51812-ddd5-5a9b-9173-f3af71c8d905
+	fromColumn: RPT_FACT_ECL.SCENARIO_CODE
+	toColumn: RPT_DIM_SCENARIO.SCENARIO_CODE

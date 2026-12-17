@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "F88Portfolio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2073bf46-df44-54a0-b5d8-cd7dd88e0034"
+  }
+}

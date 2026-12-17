@@ -1,0 +1,53 @@
+table RPT_FACT_VINTAGE
+	lineageTag: bf5c2250-d1de-5120-91a0-0841694b8d36
+
+	measure 'Số khoản trong lứa' =
+			IF ( HASONEVALUE ( RPT_FACT_VINTAGE[LOAN_AGE] ), SUM ( RPT_FACT_VINTAGE[LOANS] ) )
+		formatString: #,0
+		lineageTag: 6b6447c5-c63f-58ef-a592-a09c1bad3679
+
+	measure 'Tỷ lệ từng chạm D90' =
+			DIVIDE ( SUM ( RPT_FACT_VINTAGE[CUM_EVER_D90] ), [Số khoản trong lứa] )
+		formatString: 0.00%
+		lineageTag: d84211ed-570c-5405-b6e2-07d13b98f865
+
+	column VINTAGE_YEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: f877b31a-f21e-5f3c-9193-02cc006ef2c6
+		summarizeBy: none
+		sourceColumn: VINTAGE_YEAR
+
+	column LOAN_AGE
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b87501c-c8d9-55f4-8ea5-610ef3b4143e
+		summarizeBy: none
+		sourceColumn: LOAN_AGE
+
+	column LOANS
+		dataType: int64
+		formatString: #,0
+		lineageTag: b77b5335-bb95-5b17-8f42-4e22f396cb6e
+		summarizeBy: sum
+		sourceColumn: LOANS
+
+	column CUM_EVER_D90
+		dataType: int64
+		formatString: #,0
+		lineageTag: 63e3eca2-cfc7-5510-ae0e-2c6523b7275c
+		summarizeBy: sum
+		sourceColumn: CUM_EVER_D90
+
+	partition RPT_FACT_VINTAGE = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_FACT_VINTAGE"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"VINTAGE_YEAR", Int64.Type}, {"LOAN_AGE", Int64.Type}, {"LOANS", Int64.Type}, {"CUM_EVER_D90", Int64.Type}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

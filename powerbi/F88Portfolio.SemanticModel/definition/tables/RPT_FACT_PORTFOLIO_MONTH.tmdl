@@ -1,0 +1,97 @@
+table RPT_FACT_PORTFOLIO_MONTH
+	lineageTag: fe997e90-0891-529c-96fe-56a8d6d7ce4b
+
+	measure 'Kỳ danh mục' =
+			CALCULATE (
+			    MAX ( RPT_FACT_PORTFOLIO_MONTH[PERIOD] ),
+			    REMOVEFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] )
+			)
+		formatString: yyyy-MM
+		lineageTag: 8734dfc8-b93b-5b75-945c-ab4aaca8c304
+
+	measure 'Số khoản theo kỳ' =
+			VAR KyChot = [Kỳ danh mục]
+			RETURN
+			    CALCULATE (
+			        SUM ( RPT_FACT_PORTFOLIO_MONTH[LOAN_COUNT] ),
+			        KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[PERIOD] = KyChot )
+			    )
+		formatString: #,0
+		lineageTag: 4c5758f8-00ec-5d13-b9b5-2c18f10ed3f6
+
+	measure 'Dư nợ theo kỳ' =
+			VAR KyChot = [Kỳ danh mục]
+			RETURN
+			    CALCULATE (
+			        SUM ( RPT_FACT_PORTFOLIO_MONTH[UPB] ),
+			        KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[PERIOD] = KyChot )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: d11102c8-21f5-5226-a063-ad58caa05f53
+
+	measure 'Số khoản đang hoạt động' =
+			CALCULATE (
+			    [Số khoản theo kỳ],
+			    KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] IN { "CUR", "D30", "D60", "D90", "D120P" } )
+			)
+		formatString: #,0
+		lineageTag: d0762b21-3d5f-53b9-995e-4adc4f8a77a1
+
+	measure 'Số khoản D90 trở lên' =
+			CALCULATE (
+			    [Số khoản theo kỳ],
+			    KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] IN { "D90", "D120P" } )
+			)
+		formatString: #,0
+		lineageTag: 2212a99c-eb7f-5a3d-8a1a-a3a1f5e6cff7
+
+	measure 'Tỷ lệ khoản D90 trở lên' =
+			VAR KhoanQuaHan = [Số khoản D90 trở lên]
+			VAR KhoanHoatDong =
+			    CALCULATE ( [Số khoản đang hoạt động], REMOVEFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] ) )
+			RETURN
+			    DIVIDE ( COALESCE ( KhoanQuaHan, 0 ), KhoanHoatDong )
+		formatString: 0.00%
+		lineageTag: a641567d-322c-511f-bbae-0ac06104d655
+
+	column PERIOD
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 57b87442-0752-5c6a-a885-65bea6ee8cbf
+		summarizeBy: none
+		sourceColumn: PERIOD
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BUCKET
+		dataType: string
+		lineageTag: 3ec73a16-8e37-5fbf-8eaa-44f9fa16a041
+		summarizeBy: none
+		sourceColumn: BUCKET
+
+	column LOAN_COUNT
+		dataType: int64
+		formatString: #,0
+		lineageTag: fa9b9ff4-d894-5e14-93e0-e463dc618a3d
+		summarizeBy: sum
+		sourceColumn: LOAN_COUNT
+
+	column UPB
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 7e7895e5-d4c5-5ece-b315-6d5de5e625fb
+		summarizeBy: sum
+		sourceColumn: UPB
+
+	partition RPT_FACT_PORTFOLIO_MONTH = m
+		mode: import
+		source =
+			let
+			    Source = Oracle.Database(OracleServer & "/" & OracleService, [HierarchicalNavigation=true]),
+			    CREDIT_APP = Source{[Schema="CREDIT_APP"]}[Data],
+			    ViewData = CREDIT_APP{[Name="RPT_FACT_PORTFOLIO_MONTH"]}[Data],
+			    Typed = Table.TransformColumnTypes(ViewData, {{"PERIOD", type date}, {"BUCKET", type text}, {"LOAN_COUNT", Int64.Type}, {"UPB", Currency.Type}})
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

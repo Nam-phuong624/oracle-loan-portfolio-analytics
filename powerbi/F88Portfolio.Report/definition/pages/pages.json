@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "page01_tong_quan",
+    "page02_roll_rate",
+    "page03_vintage",
+    "page04_ecl"
+  ],
+  "activePageName": "page01_tong_quan"
+}

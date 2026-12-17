@@ -16,8 +16,10 @@ __pycache__/
 build/
 dist/
 
-# File Power BI chứa dữ liệu nhúng
+# File Power BI chứa dữ liệu nhúng và cache cục bộ
 *.pbix
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
 
 # IDE / hệ điều hành
 .vscode/
