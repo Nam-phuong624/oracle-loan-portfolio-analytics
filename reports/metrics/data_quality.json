@@ -1,0 +1,132 @@
+{
+  "run_id": 21,
+  "scope": {
+    "loan_rows": 1325000,
+    "loan_month_rows": 35438657,
+    "loan_termination_rows": 474799,
+    "loan_loss_rows": 17625
+  },
+  "schema_segment_bytes": 7680819200,
+  "rules": [
+    {
+      "rule_id": "DELINQ_JUMP",
+      "rule_name": "Quá hạn tăng hơn một tháng giữa hai kỳ liền nhau",
+      "severity": "WARN",
+      "failed_rows": 5499,
+      "checked_at_utc": "2026-12-17T01:07:01Z",
+      "uses_window": true
+    },
+    {
+      "rule_id": "LAST_PAID_AFTER_PERIOD",
+      "rule_name": "Kỳ trả gần nhất sau kỳ báo cáo",
+      "severity": "WARN",
+      "failed_rows": 4237,
+      "checked_at_utc": "2026-12-17T01:07:05Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "LAST_PAID_REGRESSION",
+      "rule_name": "Kỳ trả gần nhất lùi về quá khứ",
+      "severity": "WARN",
+      "failed_rows": 0,
+      "checked_at_utc": "2026-12-17T01:07:40Z",
+      "uses_window": true
+    },
+    {
+      "rule_id": "LOAN_AGE_STEP",
+      "rule_name": "Tuổi khoản vay lệch số tháng đã trôi qua",
+      "severity": "WARN",
+      "failed_rows": 18046,
+      "checked_at_utc": "2026-12-17T01:08:38Z",
+      "uses_window": true
+    },
+    {
+      "rule_id": "LOSS_RECORD_MISSING",
+      "rule_name": "Thiếu hồ sơ tổn thất theo mã tất toán",
+      "severity": "ERROR",
+      "failed_rows": 0,
+      "checked_at_utc": "2026-12-17T01:08:38Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "LOSS_WRONG_CODE",
+      "rule_name": "Hồ sơ tổn thất thiếu tất toán hoặc sai mã",
+      "severity": "ERROR",
+      "failed_rows": 0,
+      "checked_at_utc": "2026-12-17T01:08:38Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "LTV_ABOVE_CLTV",
+      "rule_name": "LTV giải ngân lớn hơn CLTV",
+      "severity": "WARN",
+      "failed_rows": 0,
+      "checked_at_utc": "2026-12-17T01:08:38Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "MATURITY_BEFORE_FIRST_PAY",
+      "rule_name": "Đáo hạn trước kỳ trả đầu tiên",
+      "severity": "ERROR",
+      "failed_rows": 0,
+      "checked_at_utc": "2026-12-17T01:08:38Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "MONTH_AFTER_TERMINATION",
+      "rule_name": "Còn dòng tháng sau ngày dư nợ về 0",
+      "severity": "WARN",
+      "failed_rows": 5,
+      "checked_at_utc": "2026-12-17T01:08:49Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "MONTH_GAP",
+      "rule_name": "Thiếu tháng giữa hai kỳ báo cáo",
+      "severity": "WARN",
+      "failed_rows": 145,
+      "checked_at_utc": "2026-12-17T01:09:27Z",
+      "uses_window": true
+    },
+    {
+      "rule_id": "PAID_WITH_UPB",
+      "rule_name": "Dư nợ dương tại tháng tất toán mã 01 hoặc 16",
+      "severity": "WARN",
+      "failed_rows": 5,
+      "checked_at_utc": "2026-12-17T01:09:36Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "TERMINATION_BEFORE_FIRST_PAY",
+      "rule_name": "Ngày dư nợ về 0 trước kỳ trả đầu tiên",
+      "severity": "WARN",
+      "failed_rows": 326,
+      "checked_at_utc": "2026-12-17T01:09:36Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "UPB_COMPONENT_MISMATCH",
+      "rule_name": "Tổng hai thành phần lệch dư nợ trên 0,01 USD",
+      "severity": "WARN",
+      "failed_rows": 1,
+      "checked_at_utc": "2026-12-17T01:09:41Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "UPB_COMPONENT_NEGATIVE",
+      "rule_name": "Thành phần dư nợ âm",
+      "severity": "WARN",
+      "failed_rows": 0,
+      "checked_at_utc": "2026-12-17T01:09:45Z",
+      "uses_window": false
+    },
+    {
+      "rule_id": "UPB_GROWTH",
+      "rule_name": "Dư nợ tăng trên 5% và trên 1.000 USD",
+      "severity": "WARN",
+      "failed_rows": 6464,
+      "checked_at_utc": "2026-12-17T01:10:37Z",
+      "uses_window": true
+    }
+  ]
+}
