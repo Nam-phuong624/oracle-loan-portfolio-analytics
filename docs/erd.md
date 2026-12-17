@@ -148,4 +148,10 @@ erDiagram
     REF_ZERO_BALANCE {
         CHAR ZERO_BALANCE_CODE PK
     }
+    LOAN ||--o{ COLLECTION_QUEUE : "được xếp hàng thu nợ"
+    REF_COLLECTION_STRATEGY ||--o| COLLECTION_CAPACITY : "năng lực theo chiến lược"
+    COLLECTION_CAPACITY ||--o{ COLLECTION_QUEUE : "giới hạn số khoản mỗi chiến lược"
+    REF_COLLECTION_STRATEGY {
+        VARCHAR2 STRATEGY_CODE PK
+    }
 ```
