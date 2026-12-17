@@ -1,0 +1,102 @@
+// Tạo từng measure bằng New measure. Giữ nguyên tên bảng và tên cột.
+
+Kỳ danh mục =
+CALCULATE (
+    MAX ( RPT_FACT_PORTFOLIO_MONTH[PERIOD] ),
+    REMOVEFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] )
+)
+
+Số khoản theo kỳ =
+VAR KyChot = [Kỳ danh mục]
+RETURN
+    CALCULATE (
+        SUM ( RPT_FACT_PORTFOLIO_MONTH[LOAN_COUNT] ),
+        KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[PERIOD] = KyChot )
+    )
+
+Dư nợ theo kỳ =
+VAR KyChot = [Kỳ danh mục]
+RETURN
+    CALCULATE (
+        SUM ( RPT_FACT_PORTFOLIO_MONTH[UPB] ),
+        KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[PERIOD] = KyChot )
+    )
+
+Số khoản đang hoạt động =
+CALCULATE (
+    [Số khoản theo kỳ],
+    KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] IN { "CUR", "D30", "D60", "D90", "D120P" } )
+)
+
+Số khoản D90 trở lên =
+CALCULATE (
+    [Số khoản theo kỳ],
+    KEEPFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] IN { "D90", "D120P" } )
+)
+
+Tỷ lệ khoản D90 trở lên =
+VAR KhoanQuaHan = [Số khoản D90 trở lên]
+VAR KhoanHoatDong =
+    CALCULATE ( [Số khoản đang hoạt động], REMOVEFILTERS ( RPT_FACT_PORTFOLIO_MONTH[BUCKET] ) )
+RETURN
+    DIVIDE ( COALESCE ( KhoanQuaHan, 0 ), KhoanHoatDong )
+
+Số lượt chuyển nhóm =
+SUM ( RPT_FACT_ROLL_RATE[LOAN_COUNT] )
+
+Số lượt tại nhóm xuất phát =
+CALCULATE ( [Số lượt chuyển nhóm], REMOVEFILTERS ( RPT_FACT_ROLL_RATE[TO_BUCKET] ) )
+
+Tỷ lệ chuyển nhóm =
+DIVIDE ( [Số lượt chuyển nhóm], [Số lượt tại nhóm xuất phát] )
+
+Số khoản trong lứa =
+IF ( HASONEVALUE ( RPT_FACT_VINTAGE[LOAN_AGE] ), SUM ( RPT_FACT_VINTAGE[LOANS] ) )
+
+Tỷ lệ từng chạm D90 =
+DIVIDE ( SUM ( RPT_FACT_VINTAGE[CUM_EVER_D90] ), [Số khoản trong lứa] )
+
+Số khoản có tổn thất công bố =
+COUNTROWS ( RPT_FACT_LOSS )
+
+Tổn thất ròng =
+SUM ( RPT_FACT_LOSS[ACTUAL_LOSS] )
+
+Dư nợ khi kết thúc =
+SUM ( RPT_FACT_LOSS[REMOVAL_UPB] )
+
+Mức độ tổn thất =
+DIVIDE ( [Tổn thất ròng], [Dư nợ khi kết thúc] )
+
+Kỳ ECL =
+IF (
+    HASONEVALUE ( RPT_DIM_SCENARIO[SCENARIO_CODE] ),
+    CALCULATE (
+        MAX ( RPT_FACT_ECL[PERIOD] ),
+        REMOVEFILTERS ( RPT_DIM_LOAN ),
+        REMOVEFILTERS ( RPT_FACT_ECL[STAGE] )
+    )
+)
+
+Dư nợ EAD =
+VAR KyChot = [Kỳ ECL]
+RETURN
+    CALCULATE ( SUM ( RPT_FACT_ECL[EAD] ), KEEPFILTERS ( RPT_FACT_ECL[PERIOD] = KyChot ) )
+
+Dự phòng ECL =
+VAR KyChot = [Kỳ ECL]
+RETURN
+    CALCULATE ( SUM ( RPT_FACT_ECL[ECL] ), KEEPFILTERS ( RPT_FACT_ECL[PERIOD] = KyChot ) )
+
+Tỷ lệ ECL trên EAD =
+DIVIDE ( [Dự phòng ECL], [Dư nợ EAD] )
+
+PD 12 tháng theo EAD =
+VAR KyChot = [Kỳ ECL]
+VAR TongPdEad =
+    CALCULATE (
+        SUMX ( RPT_FACT_ECL, RPT_FACT_ECL[PD_12M] * RPT_FACT_ECL[EAD] ),
+        KEEPFILTERS ( RPT_FACT_ECL[PERIOD] = KyChot )
+    )
+RETURN
+    DIVIDE ( TongPdEad, [Dư nợ EAD] )
