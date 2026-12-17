@@ -1,0 +1,23 @@
+SQL_ID  02mmm79v877uq, child number 0
+-------------------------------------
+/* perf 7ce3748bede24d80bc0c8d0a88fe3617 */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ COUNT(*) AS loans, COUNT(credit_score) AS 
+scored_loans,        AVG(credit_score) AS avg_credit_score FROM loan 
+WHERE TRUNC(first_payment_date, 'MM') = DATE '2009-07-01'
+ 
+Plan hash value: 397021485
+ 
+----------------------------------------------------------------------------------------------
+| Id  | Operation          | Name | Starts | E-Rows | A-Rows |   A-Time   | Buffers | Reads  |
+----------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |      |      1 |        |      1 |00:00:00.31 |   22122 |  22113 |
+|   1 |  SORT AGGREGATE    |      |      1 |      1 |      1 |00:00:00.31 |   22122 |  22113 |
+|*  2 |   TABLE ACCESS FULL| LOAN |      1 |  13250 |   4291 |00:00:02.63 |   22122 |  22113 |
+----------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - filter(TRUNC(INTERNAL_FUNCTION("FIRST_PAYMENT_DATE"),'fmmm')=TO_DATE(' 
+              2009-07-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+ 

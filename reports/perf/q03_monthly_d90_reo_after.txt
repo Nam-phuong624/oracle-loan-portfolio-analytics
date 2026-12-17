@@ -1,0 +1,31 @@
+SQL_ID  b5jp4g8nrfaa1, child number 0
+-------------------------------------
+/* perf e59daaeaf641498bbc47c3ef27f6c26b */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ COUNT(*) AS loans,        SUM(CASE WHEN 
+delinq_code = 'RA'                   OR TO_NUMBER(delinq_code DEFAULT 
+NULL ON CONVERSION ERROR) >= 3 THEN current_upb END) AS upb -- Chọn 
+phân vùng theo giá trị khóa thay vì tham chiếu tên phân vùng Oracle tự 
+sinh. FROM loan_month PARTITION FOR (DATE '2009-12-01') WHERE CASE WHEN 
+delinq_code = 'RA'              OR TO_NUMBER(delinq_code DEFAULT NULL 
+ON CONVERSION ERROR) >= 3 THEN period END = DATE '2009-12-01'
+ 
+Plan hash value: 3992346592
+ 
+-------------------------------------------------------------------------------------------------------------
+| Id  | Operation               | Name                    | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT        |                         |      1 |        |      1 |00:00:00.01 |      29 |
+|   1 |  SORT AGGREGATE         |                         |      1 |      1 |      1 |00:00:00.01 |      29 |
+|   2 |   PARTITION RANGE SINGLE|                         |      1 |   7843 |   7843 |00:00:00.01 |      29 |
+|*  3 |    INDEX RANGE SCAN     | IX_LM_D90_REO_MONTH_UPB |      1 |   7843 |   7843 |00:00:00.01 |      29 |
+-------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - access("LOAN_MONTH"."SYS_NC00024$"=TO_DATE(' 2009-12-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=AUTO (SYSTEM))
+ 

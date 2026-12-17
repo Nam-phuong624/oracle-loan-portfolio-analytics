@@ -1,0 +1,23 @@
+SQL_ID  98wppb1h5y97v, child number 0
+-------------------------------------
+/* perf 8d188228a32c4506a8f8e5f4a5dbbeec */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ to_bucket, loan_count, rate FROM 
+mart_roll_rate WHERE period = DATE '2009-12-01' AND from_bucket = 'D60' 
+ORDER BY to_bucket
+ 
+Plan hash value: 799592549
+ 
+-----------------------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-----------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                   |      1 |        |      6 |00:00:00.01 |       5 |
+|   1 |  TABLE ACCESS BY INDEX ROWID| MART_ROLL_RATE    |      1 |      7 |      6 |00:00:00.01 |       5 |
+|*  2 |   INDEX RANGE SCAN          | PK_MART_ROLL_RATE |      1 |      7 |      6 |00:00:00.01 |       3 |
+-----------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PERIOD"=TO_DATE(' 2009-12-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND 
+              "FROM_BUCKET"='D60')
+ 

@@ -1,0 +1,25 @@
+SQL_ID  0y8rxtud2qnu1, child number 0
+-------------------------------------
+/* perf c7297f95085f4c3a91171b9d37d09c81 */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ zero_balance_code, COUNT(*) AS loans, 
+SUM(removal_upb) AS removal_upb FROM loan_termination WHERE 
+zero_balance_date = DATE '2009-12-01' GROUP BY zero_balance_code ORDER 
+BY zero_balance_code
+ 
+Plan hash value: 1829496497
+ 
+-------------------------------------------------------------------------------------------------------
+| Id  | Operation            | Name                 | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT     |                      |      1 |        |      5 |00:00:00.01 |      17 |
+|   1 |  SORT GROUP BY NOSORT|                      |      1 |      7 |      5 |00:00:00.01 |      17 |
+|*  2 |   INDEX RANGE SCAN   | IX_LT_MONTH_CODE_UPB |      1 |   2692 |   3519 |00:00:00.01 |      17 |
+-------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("ZERO_BALANCE_DATE"=TO_DATE(' 2009-12-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+       filter(TRUNC(INTERNAL_FUNCTION("ZERO_BALANCE_DATE"),'fmmm')=TO_DATE(' 2009-12-01 
+              00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+ 

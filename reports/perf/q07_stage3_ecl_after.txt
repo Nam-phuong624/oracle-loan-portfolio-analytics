@@ -1,0 +1,25 @@
+SQL_ID  14f1cp8qq6rr1, child number 0
+-------------------------------------
+/* perf 74b41516964b4a5f86de48ecfa4ed5ee */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ COUNT(*) AS loans, SUM(ead) AS ead, SUM(ecl) 
+AS ecl FROM ecl_loan WHERE period = DATE '2009-12-01' AND scenario_code 
+= 'BASE' AND stage = 3
+ 
+Plan hash value: 704297067
+ 
+-----------------------------------------------------------------------------------------------------------
+| Id  | Operation         | Name                        | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-----------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                             |      1 |        |      1 |00:00:00.01 |      45 |
+|   1 |  SORT AGGREGATE   |                             |      1 |      1 |      1 |00:00:00.01 |      45 |
+|*  2 |   INDEX RANGE SCAN| IX_ECL_PERIOD_STAGE_AMOUNTS |      1 |   6403 |   7644 |00:00:00.01 |      45 |
+-----------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PERIOD"=TO_DATE(' 2009-12-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss') AND 
+              "SCENARIO_CODE"='BASE' AND "STAGE"=3)
+       filter(TRUNC(INTERNAL_FUNCTION("PERIOD"),'fmmm')=TO_DATE(' 2009-12-01 00:00:00', 
+              'syyyy-mm-dd hh24:mi:ss'))
+ 

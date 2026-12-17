@@ -1,0 +1,28 @@
+SQL_ID  0wfbj5zj3qq64, child number 0
+-------------------------------------
+/* perf 5100c9f361c34d508ace07c3622e9239 */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ priority_rank, loan_id, strategy_code, 
+expected_loss FROM collection_queue WHERE period = DATE '2008-06-01' 
+AND status = 'PENDING' ORDER BY priority_rank FETCH FIRST 20 ROWS ONLY
+ 
+Plan hash value: 1150055608
+ 
+-------------------------------------------------------------------------------------------------------------
+| Id  | Operation                     | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT              |                   |      1 |        |     20 |00:00:00.01 |       5 |
+|*  1 |  COUNT STOPKEY                |                   |      1 |        |     20 |00:00:00.01 |       5 |
+|   2 |   VIEW                        |                   |      1 |     20 |     20 |00:00:00.01 |       5 |
+|*  3 |    TABLE ACCESS BY INDEX ROWID| COLLECTION_QUEUE  |      1 |     20 |     20 |00:00:00.01 |       5 |
+|*  4 |     INDEX RANGE SCAN          | UQ_COL_QUEUE_RANK |      1 |        |     20 |00:00:00.01 |       3 |
+-------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM<=20)
+   3 - filter("STATUS"='PENDING')
+   4 - access("PERIOD"=TO_DATE(' 2008-06-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+       filter(TRUNC(INTERNAL_FUNCTION("PERIOD"),'fmmm')=TO_DATE(' 2008-06-01 00:00:00', 'syyyy-mm-dd 
+              hh24:mi:ss'))
+ 

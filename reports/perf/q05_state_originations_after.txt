@@ -1,0 +1,23 @@
+SQL_ID  9up7x56610h2r, child number 0
+-------------------------------------
+/* perf 61c435eb9d3f4a80ab66c7b82f0c66e4 */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ vintage_year, COUNT(*) AS loans, 
+SUM(orig_upb) AS orig_upb FROM loan WHERE property_state = 'CA' AND 
+vintage_year BETWEEN 2008 AND 2010 GROUP BY vintage_year ORDER BY 
+vintage_year
+ 
+Plan hash value: 3524619731
+ 
+------------------------------------------------------------------------------------------------------------
+| Id  | Operation            | Name                      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT     |                           |      1 |        |      3 |00:00:00.01 |      58 |
+|   1 |  SORT GROUP BY NOSORT|                           |      1 |      3 |      3 |00:00:00.01 |      58 |
+|*  2 |   INDEX RANGE SCAN   | IX_LOAN_STATE_VINTAGE_UPB |      1 |   2778 |  18070 |00:00:00.01 |      58 |
+------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("PROPERTY_STATE"='CA' AND "VINTAGE_YEAR">=2008 AND "VINTAGE_YEAR"<=2010)
+ 

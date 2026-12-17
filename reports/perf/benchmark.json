@@ -1,0 +1,158 @@
+{
+  "schema_bytes_before_run": 8097562624,
+  "schema_bytes": 8097562624,
+  "index_bytes": {
+    "IX_LOAN_STATE_VINTAGE_UPB": 34603008,
+    "IX_LOAN_FIRST_PAY_MONTH": 35651584,
+    "IX_LT_MONTH_CODE_UPB": 15728640,
+    "IX_ECL_PERIOD_STAGE_AMOUNTS": 42991616,
+    "IX_LM_D90_REO_MONTH_UPB": 37683200
+  },
+  "queries": [
+    {
+      "id": "q01_loan_lookup",
+      "description": "Tra cứu thông tin giải ngân theo mã khoản vay",
+      "sql_file": "sql/80_perf/q01_loan_lookup.sql",
+      "objects": [
+        "UQ_LOAN_SEQ_NO"
+      ],
+      "before": {
+        "buffer_gets": 4,
+        "elapsed_ms": 0.008,
+        "plan_file": "reports/perf/q01_loan_lookup_before.txt"
+      },
+      "after": {
+        "buffer_gets": 4,
+        "elapsed_ms": 0.007,
+        "plan_file": "reports/perf/q01_loan_lookup_after.txt"
+      }
+    },
+    {
+      "id": "q02_collection_queue",
+      "description": "Hai mươi hồ sơ chờ xử lý có hạng cao nhất trong kỳ thu nợ",
+      "sql_file": "sql/80_perf/q02_collection_queue.sql",
+      "objects": [
+        "UQ_COL_QUEUE_RANK"
+      ],
+      "before": {
+        "buffer_gets": 5,
+        "elapsed_ms": 0.01,
+        "plan_file": "reports/perf/q02_collection_queue_before.txt"
+      },
+      "after": {
+        "buffer_gets": 5,
+        "elapsed_ms": 0.01,
+        "plan_file": "reports/perf/q02_collection_queue_after.txt"
+      }
+    },
+    {
+      "id": "q03_monthly_d90_reo",
+      "description": "Số hồ sơ và dư nợ D90 trở lên hoặc REO ghi nhận trong tháng",
+      "sql_file": "sql/80_perf/q03_monthly_d90_reo.sql",
+      "objects": [
+        "IX_LM_D90_REO_MONTH_UPB",
+        "LOAN_MONTH"
+      ],
+      "before": {
+        "buffer_gets": 2016,
+        "elapsed_ms": 21.067,
+        "plan_file": "reports/perf/q03_monthly_d90_reo_before.txt"
+      },
+      "after": {
+        "buffer_gets": 29,
+        "elapsed_ms": 0.928,
+        "plan_file": "reports/perf/q03_monthly_d90_reo_after.txt"
+      }
+    },
+    {
+      "id": "q04_roll_rate",
+      "description": "Phân bổ chuyển nhóm của các khoản D60 trong một tháng",
+      "sql_file": "sql/80_perf/q04_roll_rate.sql",
+      "objects": [
+        "PK_MART_ROLL_RATE"
+      ],
+      "before": {
+        "buffer_gets": 5,
+        "elapsed_ms": 0.008,
+        "plan_file": "reports/perf/q04_roll_rate_before.txt"
+      },
+      "after": {
+        "buffer_gets": 5,
+        "elapsed_ms": 0.016,
+        "plan_file": "reports/perf/q04_roll_rate_after.txt"
+      }
+    },
+    {
+      "id": "q05_state_originations",
+      "description": "Số khoản và tổng số tiền giải ngân theo lứa tại bang California",
+      "sql_file": "sql/80_perf/q05_state_originations.sql",
+      "objects": [
+        "IX_LOAN_STATE_VINTAGE_UPB"
+      ],
+      "before": {
+        "buffer_gets": 22122,
+        "elapsed_ms": 297.181,
+        "plan_file": "reports/perf/q05_state_originations_before.txt"
+      },
+      "after": {
+        "buffer_gets": 58,
+        "elapsed_ms": 1.258,
+        "plan_file": "reports/perf/q05_state_originations_after.txt"
+      }
+    },
+    {
+      "id": "q06_first_payment_scores",
+      "description": "Độ phủ và điểm tín dụng trung bình của nhóm đến kỳ trả đầu tiên trong tháng",
+      "sql_file": "sql/80_perf/q06_first_payment_scores.sql",
+      "objects": [
+        "IX_LOAN_FIRST_PAY_MONTH"
+      ],
+      "before": {
+        "buffer_gets": 22122,
+        "elapsed_ms": 311.281,
+        "plan_file": "reports/perf/q06_first_payment_scores_before.txt"
+      },
+      "after": {
+        "buffer_gets": 17,
+        "elapsed_ms": 0.391,
+        "plan_file": "reports/perf/q06_first_payment_scores_after.txt"
+      }
+    },
+    {
+      "id": "q07_stage3_ecl",
+      "description": "EAD và ECL của các khoản stage 3 trong kịch bản cơ sở",
+      "sql_file": "sql/80_perf/q07_stage3_ecl.sql",
+      "objects": [
+        "IX_ECL_PERIOD_STAGE_AMOUNTS"
+      ],
+      "before": {
+        "buffer_gets": 7756,
+        "elapsed_ms": 27.976,
+        "plan_file": "reports/perf/q07_stage3_ecl_before.txt"
+      },
+      "after": {
+        "buffer_gets": 45,
+        "elapsed_ms": 1.407,
+        "plan_file": "reports/perf/q07_stage3_ecl_after.txt"
+      }
+    },
+    {
+      "id": "q08_monthly_terminations",
+      "description": "Số khoản kết thúc và dư nợ ghi giảm theo mã tất toán trong một tháng",
+      "sql_file": "sql/80_perf/q08_monthly_terminations.sql",
+      "objects": [
+        "IX_LT_MONTH_CODE_UPB"
+      ],
+      "before": {
+        "buffer_gets": 1847,
+        "elapsed_ms": 8.85,
+        "plan_file": "reports/perf/q08_monthly_terminations_before.txt"
+      },
+      "after": {
+        "buffer_gets": 17,
+        "elapsed_ms": 0.587,
+        "plan_file": "reports/perf/q08_monthly_terminations_after.txt"
+      }
+    }
+  ]
+}

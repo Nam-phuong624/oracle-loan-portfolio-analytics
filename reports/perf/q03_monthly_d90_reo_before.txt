@@ -1,0 +1,29 @@
+SQL_ID  26dg63vkby88d, child number 0
+-------------------------------------
+/* perf 19ab0edcfea64af2943af3028508e1be */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ COUNT(*) AS loans,        SUM(CASE WHEN 
+delinq_code = 'RA'                   OR TO_NUMBER(delinq_code DEFAULT 
+NULL ON CONVERSION ERROR) >= 3 THEN current_upb END) AS upb -- Chọn 
+phân vùng theo giá trị khóa thay vì tham chiếu tên phân vùng Oracle tự 
+sinh. FROM loan_month PARTITION FOR (DATE '2009-12-01') WHERE CASE WHEN 
+delinq_code = 'RA'              OR TO_NUMBER(delinq_code DEFAULT NULL 
+ON CONVERSION ERROR) >= 3 THEN period END = DATE '2009-12-01'
+ 
+Plan hash value: 3308355707
+ 
+------------------------------------------------------------------------------------------------
+| Id  | Operation               | Name       | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT        |            |      1 |        |      1 |00:00:00.02 |    2016 |
+|   1 |  SORT AGGREGATE         |            |      1 |      1 |      1 |00:00:00.02 |    2016 |
+|   2 |   PARTITION RANGE SINGLE|            |      1 |   2349 |   7843 |00:00:00.02 |    2016 |
+|*  3 |    TABLE ACCESS FULL    | LOAN_MONTH |      1 |   2349 |   7843 |00:00:00.02 |    2016 |
+------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   3 - filter(CASE  WHEN ("DELINQ_CODE"='RA' OR TO_NUMBER("DELINQ_CODE" DEFAULT NULL ON 
+              CONVERSION ERROR )>=3) THEN "PERIOD" END =TO_DATE(' 2009-12-01 00:00:00', 'syyyy-mm-dd 
+              hh24:mi:ss'))
+ 

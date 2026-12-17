@@ -1,0 +1,21 @@
+SQL_ID  9c2rc25c40upz, child number 0
+-------------------------------------
+/* perf a205622b880e4225bdb6642db8e24d05 */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ loan_id, vintage_year, property_state, 
+orig_upb FROM loan WHERE loan_seq_no = :loan_seq_no
+ 
+Plan hash value: 4068664597
+ 
+--------------------------------------------------------------------------------------------------------
+| Id  | Operation                   | Name           | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+--------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT            |                |      1 |        |      1 |00:00:00.01 |       4 |
+|   1 |  TABLE ACCESS BY INDEX ROWID| LOAN           |      1 |      1 |      1 |00:00:00.01 |       4 |
+|*  2 |   INDEX UNIQUE SCAN         | UQ_LOAN_SEQ_NO |      1 |      1 |      1 |00:00:00.01 |       3 |
+--------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("LOAN_SEQ_NO"=:LOAN_SEQ_NO)
+ 

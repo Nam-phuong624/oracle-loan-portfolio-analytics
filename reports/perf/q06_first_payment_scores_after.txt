@@ -1,0 +1,26 @@
+SQL_ID  b7k2bdrnjk9ba, child number 0
+-------------------------------------
+/* perf 01aec649e5b34d35ba795aa35ee21fb9 */ SELECT /*+ 
+GATHER_PLAN_STATISTICS */ COUNT(*) AS loans, COUNT(credit_score) AS 
+scored_loans,        AVG(credit_score) AS avg_credit_score FROM loan 
+WHERE TRUNC(first_payment_date, 'MM') = DATE '2009-07-01'
+ 
+Plan hash value: 931924817
+ 
+-------------------------------------------------------------------------------------------------------
+| Id  | Operation         | Name                    | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+-------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                         |      1 |        |      1 |00:00:00.01 |      17 |
+|   1 |  SORT AGGREGATE   |                         |      1 |      1 |      1 |00:00:00.01 |      17 |
+|*  2 |   INDEX RANGE SCAN| IX_LOAN_FIRST_PAY_MONTH |      1 |   4105 |   4291 |00:00:00.01 |      17 |
+-------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   2 - access("LOAN"."SYS_NC00034$"=TO_DATE(' 2009-07-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss'))
+ 
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=AUTO (SYSTEM))
+ 
